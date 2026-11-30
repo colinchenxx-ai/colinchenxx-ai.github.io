@@ -47,6 +47,61 @@ def _fmt_pct(p: float) -> str:
     return "–" if pd.isna(p) else f"{p:+.0%}"
 
 
+def _place_labels(ax, fig, st, markers, texts, priority):
+    """Greedy label placement in screen space.
+
+    Each label tries 8 directions around its marker at growing distances and
+    takes the spot that overlaps least with markers, already-placed labels and
+    the map edge. Flagged stations are placed first so they get the best spots.
+    A thin leader line is drawn when a label ends up away from its marker.
+    """
+    renderer = fig.canvas.get_renderer()
+    to_px, to_data = ax.transData, ax.transData.inverted()
+    centers = to_px.transform(st[["x", "y"]].to_numpy())
+    radii = [math.sqrt(m.get_sizes()[0]) / 2 * fig.dpi / 72 for m in markers]
+    ax_bb = ax.get_window_extent(renderer)
+    occupied = [(cx - r, cy - r, cx + r, cy + r) for (cx, cy), r in zip(centers, radii)]
+
+    def overlap(a, b):
+        w = min(a[2], b[2]) - max(a[0], b[0]); h = min(a[3], b[3]) - max(a[1], b[1])
+        return w * h if w > 0 and h > 0 else 0.0
+
+    # Right, upper-right, up, ... ; right/left first because labels are wide.
+    dirs = [0, 45, 315, 180, 135, 225, 90, 270]
+    order = sorted(range(len(texts)), key=lambda i: (not priority[i], i))
+    for i in order:
+        t = texts[i]
+        bb = t.get_window_extent(renderer)
+        w, h = bb.width + 4, bb.height + 4
+        cx, cy = centers[i]
+        best = None
+        for step, extra in enumerate((0, 14, 30, 50, 75)):
+            gap = radii[i] + 5 + extra
+            for k, deg in enumerate(dirs):
+                a = math.radians(deg)
+                ca, sa = math.cos(a), math.sin(a)
+                bx = cx + ca * (gap + w / 2 * abs(ca))
+                by = cy + sa * (gap + h / 2 * abs(sa))
+                box = (bx - w / 2, by - h / 2, bx + w / 2, by + h / 2)
+                cost = sum(overlap(box, o) for j, o in enumerate(occupied)
+                           if not (j == i and o[2] - o[0] == 2 * radii[i]))
+                outside = (max(0, ax_bb.x0 - box[0]) + max(0, box[2] - ax_bb.x1)
+                           + max(0, ax_bb.y0 - box[1]) + max(0, box[3] - ax_bb.y1))
+                score = cost * 10 + outside * 400 + step * 60 + k * 3
+                if best is None or score < best[0]:
+                    best = (score, box, bx, by, extra)
+            if best[0] < 60 * (step + 1):  # clean spot found at this distance
+                break
+        _, box, bx, by, extra = best
+        t.set_position(to_data.transform((bx, by)))
+        t.set_ha("center"); t.set_va("center")
+        occupied.append(box)
+        if extra > 0:  # leader line from marker edge to label
+            ex = min(max(cx, box[0]), box[2]); ey = min(max(cy, box[1]), box[3])
+            (lx, ly), (mx, my) = to_data.transform((ex, ey)), to_data.transform((cx, cy))
+            ax.plot([mx, lx], [my, ly], color="#777", lw=0.7, zorder=5)
+
+
 # ---------------------------------------------------------------- page 1: map
 def draw_map(r: WeeklyReport, basemap: bool = True) -> plt.Figure:
     st = r.stations.copy()
@@ -81,29 +136,28 @@ def draw_map(r: WeeklyReport, basemap: bool = True) -> plt.Figure:
             print(f"[warn] basemap unavailable: {exc}")
             ax.set_facecolor("#eef2f5")
 
+    markers = []
     for _, s in st.iterrows():
         marker, edge, lw = STATUS_STYLE[s["status"]]
         face = "#ffffff" if s["status"] == "Insufficient data" else bin_color(s["this_mean"])
         size = 230 if s["status"] in ("Increase", "Decrease") else 130
-        ax.scatter(s["x"], s["y"], s=size, marker=marker, c=face, edgecolors=edge,
-                   linewidths=lw, zorder=5)
+        # Markers sit above the label boxes so a label never hides a station.
+        markers.append(ax.scatter(s["x"], s["y"], s=size, marker=marker, c=face,
+                                  edgecolors=edge, linewidths=lw, zorder=8))
 
-    texts = []
+    texts, flagged_mask = [], []
     for _, s in st.iterrows():
         flagged = s["status"] in ("Increase", "Decrease") or s["days_over_objective"] > 0
         label = _fmt_pct(s["change_pct"])
+        flagged_mask.append(flagged)
         if flagged:
             label = f"{s['station']}\n{label}"
-        texts.append(ax.text(s["x"], s["y"], label, fontsize=7.5 if flagged else 6.5,
+        texts.append(ax.text(s["x"], s["y"], label, fontsize=9.5 if flagged else 8.5,
                              fontweight="bold" if flagged else "normal", zorder=6,
-                             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none",
-                                       alpha=0.75)))
-    try:
-        from adjustText import adjust_text
-        adjust_text(texts, ax=ax, expand=(1.3, 1.6),
-                    arrowprops=dict(arrowstyle="-", color="#666", lw=0.5))
-    except Exception as exc:
-        print(f"[warn] label adjustment skipped: {exc}")
+                             ha="center", va="center",
+                             bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#c9cfc3",
+                                       lw=0.5, alpha=0.9)))
+    _place_labels(ax, fig, st, markers, texts, priority=flagged_mask)
 
     # Scale bar: Web Mercator is stretched by 1/cos(lat), so correct it.
     lat0 = float(st["lat"].mean())
@@ -120,13 +174,13 @@ def draw_map(r: WeeklyReport, basemap: bool = True) -> plt.Figure:
     fig.text(0.03, 0.95, "PM2.5 Weekly Report — Metro Vancouver & Lower Fraser Valley",
              fontsize=16, fontweight="bold")
     fig.text(0.03, 0.915, f"7-day mean concentration and week-over-week change  ·  {_period(r)}",
-             fontsize=10, color="#444")
+             fontsize=11, color="#444")
 
     lax = fig.add_axes([0.73, 0.08, 0.25, 0.80]); lax.axis("off")
     conc = [Patch(fc=c, ec="#333", label=f"{l} µg/m³")
             for c, l in zip(config.BIN_COLORS, config.BIN_LABELS)]
     leg1 = lax.legend(handles=conc, title="7-day mean PM2.5", loc="upper left",
-                      frameon=False, fontsize=9, title_fontsize=10)
+                      frameon=False, fontsize=10.5, title_fontsize=11.5)
     lax.add_artist(leg1)
     pct = int(config.REL_CHANGE_THRESHOLD * 100)
     stat = [
@@ -139,7 +193,7 @@ def draw_map(r: WeeklyReport, basemap: bool = True) -> plt.Figure:
                label="Insufficient data (<75% hours)"),
     ]
     lax.legend(handles=stat, title="Week-over-week status", loc="upper left",
-               bbox_to_anchor=(0, 0.62), frameon=False, fontsize=8.5, title_fontsize=10)
+               bbox_to_anchor=(0, 0.62), frameon=False, fontsize=10, title_fontsize=11.5)
 
     n_up = (st["status"] == "Increase").sum(); n_dn = (st["status"] == "Decrease").sum()
     n_ex = (st["days_over_objective"] > 0).sum(); n_ok = (st["status"] != "Insufficient data").sum()
@@ -151,12 +205,12 @@ def draw_map(r: WeeklyReport, basemap: bool = True) -> plt.Figure:
         f"Significant decreases: {n_dn}\n"
         f"Stations with a day > {config.DAILY_OBJECTIVE:g} µg/m³: {n_ex}"
     )
-    lax.text(0, 0.30, "Summary", fontsize=10, fontweight="bold", va="top")
-    lax.text(0, 0.26, summary, fontsize=9, va="top", linespacing=1.6)
+    lax.text(0, 0.30, "Summary", fontsize=11.5, fontweight="bold", va="top")
+    lax.text(0, 0.26, summary, fontsize=10.5, va="top", linespacing=1.6)
 
-    fig.text(0.03, 0.035, SOURCE_NOTE, fontsize=7, color="#666")
+    fig.text(0.03, 0.035, SOURCE_NOTE, fontsize=8, color="#555")
     fig.text(0.03, 0.018, "Labels show % change in the 7-day mean vs. the previous 7 days. "
-             f"BC 24-h objective: {config.DAILY_OBJECTIVE:g} µg/m³.", fontsize=7, color="#666")
+             f"BC 24-h objective: {config.DAILY_OBJECTIVE:g} µg/m³.", fontsize=8, color="#555")
     return fig
 
 
@@ -231,7 +285,7 @@ def draw_trends(r: WeeklyReport) -> plt.Figure:
     fig.text(0.07, 0.94, "Daily mean PM2.5, last 14 days", fontsize=15, fontweight="bold")
     fig.text(0.07, 0.905, "Coloured lines: stations with a significant change or an "
              "objective exceedance this week.", fontsize=9.5, color="#444")
-    fig.text(0.07, 0.03, SOURCE_NOTE, fontsize=7, color="#666")
+    fig.text(0.07, 0.03, SOURCE_NOTE, fontsize=8, color="#555")
     return fig
 
 
@@ -239,7 +293,7 @@ def render_report(r: WeeklyReport, pdf_path: Path, png_path: Path,
                   basemap: bool = True) -> None:
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     map_fig = draw_map(r, basemap=basemap)
-    map_fig.savefig(png_path, dpi=130)
+    map_fig.savefig(png_path, dpi=200)  # crisp on high-DPI screens
     with PdfPages(pdf_path) as pdf:
         for fig in (map_fig, draw_table(r), draw_trends(r)):
             pdf.savefig(fig)
