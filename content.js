@@ -1,6 +1,5 @@
 /* 个人资料 / Personal content
  * en = 英文，zh = 中文。两种语言分别填写；首次访问默认英文。
- * [To add] / 【待填写】是占位提示，不是真实经历。
  * 修改引号内文字。新增条目时复制 { ... }，用英文逗号分隔。
  * 不需要的栏目填 []。链接留空时隐藏。换行写 \n。
  */
@@ -8,23 +7,23 @@ window.PROFILE = {
   email: "",
   github: "https://github.com/colinchenxx-ai",
   en: {
-    name: "Your name",
-    headline: "[To add] Your field, your focus, and what you care about.",
-    about: "[To add] Introduce yourself here. Share your background, what you are working on, and the ideas or questions that keep you curious.",
-    skills: ["Your skill", "Your interest", "Your focus"],
-    education: [{period: "Start year — End year", title: "[To add] University name", subtitle: "Degree · Field of study", description: "Add your research interests, relevant coursework, thesis, or academic achievements."}],
-    experience: [{period: "Start date — End date / Present", title: "[To add] Company or organization", subtitle: "Role · Team", description: "Describe your responsibilities, contributions, and the results of your work."}],
-    projects: [{title: "[To add] Project name", category: "PROJECT TYPE / YEAR", description: "What problem did you explore? Describe your contribution and what you achieved.", url: ""}, {title: "Vancouver PM2.5 Weekly Report", category: "GIS · AUTOMATION / 2026", description: "An automated pipeline that fetches hourly PM2.5 from every Metro Vancouver monitoring station each week, flags week-over-week changes of 20% or more, and publishes a GIS map report as a PDF.", url: "https://colinchenxx-ai.github.io/pm25/"}],
-    contactNote: "Find me on GitHub."
+    name: "Haozhe (Colin) Chen",
+    headline: "Environmental Engineering student at UBC, interested in where lab analysis, data and maps meet.",
+    about: "I'm an Environmental Engineering student at UBC, but outside of class I'm a pretty easygoing person. I love to sing, and I'll happily sing just about anywhere.\nI'm a big cat person: any cat, any breed, I'll stop to say hi.\nI also love taking photos and travelling. New places and new pictures are my favourite way to spend free time.",
+    skills: ["ArcGIS", "MATLAB", "AutoCAD", "Excel (pivot tables, visualization)", "C", "ICP-AES", "LECO oxygen analysis", "Electrogravimetric analysis", "Materials testing", "English / Mandarin", "Singing", "Photography", "Travel", "Cats"],
+    education: [{period: "Expected graduation 2029", title: "University of British Columbia", subtitle: "Bachelor of Applied Science · Environmental Engineering", description: "Relevant coursework: Introduction to Programming for Engineers (C), Engineering Chemistry, Calculus & Linear Algebra, Physics (Electromagnetism, Circuits, Statics)."}],
+    experience: [{period: "June 2026 — August 2026", title: "National Copper and Copper Product Quality Inspection and Testing Center", subtitle: "Chemistry & Materials Testing Intern · Jiangxi, China", description: "• Elemental analysis: ran ICP-AES on copper alloys and recycled materials following GB/T 5121.27-2008, including acid digestion, calibration and multi-element quantification.\n• Electrogravimetric analysis: determined copper content by electrolytic deposition, electrode drying and gravimetric measurement to evaluate the purity of industrial samples.\n• Troubleshooting: solved excessive foaming during acid digestion of furnace-ash samples through controlled settling and selective supernatant sampling, so instrumental analysis could follow the prescribed procedure.\n• Quality control: performed LECO oxygen analysis, specimen preparation and duplicate testing to check material quality and measurement consistency."}],
+    projects: [{title: "Vancouver PM2.5 Weekly Report", category: "GIS · AUTOMATION / 2026", description: "An automated pipeline that fetches hourly PM2.5 from every Metro Vancouver monitoring station each week, flags week-over-week changes of 20% or more, and publishes a GIS map report as a PDF.", url: "https://colinchenxx-ai.github.io/pm25/"}],
+    contactNote: "Feel free to reach out on GitHub."
   },
   zh: {
-    name: "你的姓名",
-    headline: "【待填写】一句话介绍你的专业方向、职业或关注的领域。",
-    about: "【待填写】在这里写一段自我介绍。从你的专业背景、目前的工作或研究方向开始，再介绍你擅长的事情和希望探索的领域。",
-    skills: ["你的技能", "你的兴趣", "关注的领域"],
-    education: [{period: "入学年份 — 毕业年份", title: "【待填写】学校名称", subtitle: "学位 · 专业名称", description: "填写研究方向、主要课程、毕业论文或在校成果。"}],
-    experience: [{period: "开始年月 — 结束年月 / 至今", title: "【待填写】公司 / 机构名称", subtitle: "职位名称 · 部门", description: "介绍你的工作职责、参与的项目，以及取得的具体成果。"}],
-    projects: [{title: "【待填写】项目名称", category: "项目类别 / 年份", description: "介绍项目要解决的问题、你负责的部分和最终成果。", url: ""}, {title: "温哥华 PM2.5 周报", category: "GIS · 自动化 / 2026", description: "每周自动抓取 Metro Vancouver 全部监测站的逐小时 PM2.5 数据，标出环比变化 20% 以上的站点，并生成 GIS 地图 PDF 报告发布到网站。", url: "https://colinchenxx-ai.github.io/pm25/"}],
+    name: "陈昊哲",
+    headline: "UBC 环境工程专业学生，关注实验分析、数据与地图的交叉领域。",
+    about: "我是 UBC 环境工程专业的学生，不过课外的我是个很随和的人。我特别喜欢唱歌，走到哪儿都能唱上几句。\n我是个十足的猫奴：不管什么品种的猫，见到了都要停下来打个招呼。\n我还喜欢拍照和旅游。去新的地方、拍新的照片，是我最喜欢的度过空闲时间的方式。",
+    skills: ["ArcGIS", "MATLAB", "AutoCAD", "Excel（数据透视表、可视化）", "C 语言", "ICP-AES", "LECO 氧分析", "电解重量分析", "材料检测", "英语 / 普通话", "唱歌", "摄影", "旅游", "猫"],
+    education: [{period: "预计 2029 年毕业", title: "不列颠哥伦比亚大学（UBC）", subtitle: "应用科学学士 · 环境工程", description: "相关课程：工程编程导论（C 语言）、工程化学、微积分与线性代数、物理（电磁学、电路、静力学）。"}],
+    experience: [{period: "2026 年 6 月 — 2026 年 8 月", title: "国家铜及铜产品检验检测中心", subtitle: "化学与材料检测实习生 · 中国江西", description: "• 元素分析：按照 GB/T 5121.27-2008 标准，用 ICP-AES 检测铜合金和再生材料，包括酸消解、校准和多元素定量。\n• 电解重量分析：通过电解沉积、电极干燥和称重测定铜含量，评估工业样品的铜纯度。\n• 问题排查：针对炉灰样品酸消解时泡沫过多的问题，采用控制静置和选择性取上清液的方法，使后续仪器分析能按规定流程进行。\n• 质量控制：进行 LECO 氧分析、制样和平行样测试，评估铜材料质量和测量结果的一致性。"}],
+    projects: [{title: "温哥华 PM2.5 周报", category: "GIS · 自动化 / 2026", description: "每周自动抓取 Metro Vancouver 全部监测站的逐小时 PM2.5 数据，标出环比变化 20% 以上的站点，并生成 GIS 地图 PDF 报告发布到网站。", url: "https://colinchenxx-ai.github.io/pm25/"}],
     contactNote: "欢迎通过 GitHub 与我交流。"
   }
 };
