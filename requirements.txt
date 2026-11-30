@@ -1,0 +1,8 @@
+pandas>=2.2
+numpy>=1.26
+requests>=2.31
+matplotlib>=3.8
+pyproj>=3.6
+contextily>=1.6
+matplotlib-scalebar>=0.8
+adjustText>=1.1

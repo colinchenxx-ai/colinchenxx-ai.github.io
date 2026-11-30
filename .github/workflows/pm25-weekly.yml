@@ -1,0 +1,41 @@
+name: Weekly PM2.5 report
+
+on:
+  schedule:
+    - cron: "0 17 * * 1"   # every Monday 17:00 UTC = 09:00 PST
+  workflow_dispatch:         # "Run workflow" button for manual runs
+
+permissions:
+  contents: write            # needed to commit the new report back to the repo
+
+concurrency: pm25-report
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      REPORT_DIR: pm25       # folder published on your site -> https://<you>.github.io/pm25/
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build report
+        run: python run_report.py --out "$REPORT_DIR"
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$REPORT_DIR" data
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"; exit 0
+          fi
+          git commit -m "PM2.5 weekly report $(date -u +%F)"
+          git push
