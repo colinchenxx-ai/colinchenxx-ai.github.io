@@ -91,3 +91,44 @@ nav a{font-size:15px}nav a span{font-size:11px;color:#b1c0ad}
 .opening-index{color:#9ea3bf}
 .language-switch{background:#f7f6f1f0}
 @media(prefers-reduced-motion:reduce){.starfield,.nebula{transform:none}}
+
+/* ---------------------------------------------------------------------------
+   Night theme for the whole page, matching the starry opening.
+   Gold (#f0cf8a) replaces terracotta as the accent.
+   --------------------------------------------------------------------------- */
+:root{--paper:#07080f;--ink:#ebe8de;--muted:#9da3ba;--line:#1d2235;--accent:#f0cf8a;--accent-text:#f0cf8a;--surface:#0d1020;--surface-line:#1d2338}
+body{background:#07080f;color:var(--ink)}
+a:hover{color:#f0cf8a}
+.skip,.noscript{background:#0d1020;color:var(--ink)}
+/* faint fixed star dust behind the content */
+.site-shell{background-color:#07080f;
+  background-image:radial-gradient(1px 1px at 23px 41px,#ffffff59 50%,transparent 51%),radial-gradient(1px 1px at 141px 87px,#ffffff40 50%,transparent 51%),radial-gradient(1.5px 1.5px at 211px 173px,#dfe8ff4d 50%,transparent 51%),radial-gradient(1px 1px at 77px 219px,#ffffff33 50%,transparent 51%),radial-gradient(1px 1px at 263px 29px,#fff1d640 50%,transparent 51%);
+  background-size:290px 260px;background-attachment:fixed}
+.site-shell main{position:relative;z-index:1}
+/* sidebar */
+.sidebar{background:#0a0c17;color:#e6e4dc;border-right:1px solid #161a2b;z-index:2}
+.wordmark span{color:#7d84a3}
+.monogram{border-color:#3a4166;color:#f0cf8a;box-shadow:0 0 30px #f0cf8a14 inset}
+.identity .eyebrow,.handle,.sidebar-bottom{color:#a9afc6}
+nav a{border-bottom-color:#ffffff12}nav a span{color:#7d84a3}
+nav a[aria-current],nav a:hover{color:#f0cf8a}
+.dot{background:#f0cf8a;box-shadow:0 0 8px #f0cf8a}
+/* content */
+.hero-body>.eyebrow{color:#f0cf8a}
+.tagline,.description{color:#b9bdd0}
+.intro{color:var(--ink)}
+.button{background:#f0cf8a;color:#0a0b12}.button:hover{background:#f6dfab;color:#0a0b12}
+.text-link{border-bottom-color:#ebe8de66}
+.tags span{border-color:#2a3150;background:#0d1020;color:#d9d7cf}
+.timeline-item{border-left-color:#262c45}
+.timeline-item:before{background:#f0cf8a;box-shadow:0 0 10px #f0cf8a88}
+.project{background:#0d1020;border-color:#1d2338}
+.project-number{color:#353d60}
+.project a,.contact-links a{border-bottom-color:#f0cf8a88}
+.contact .section-content>p:first-child{font-size:18px;color:var(--ink);margin-top:0}
+.section-heading h2{margin-top:0}
+/* language switch */
+.language-switch{background:#0d1020e6;border-color:#2a3150;color:var(--ink);box-shadow:none;backdrop-filter:blur(6px)}
+.language-switch button{color:#9da3ba}
+.language-switch button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px #f0cf8a}
+.language-switch>span{color:#4a5070}
