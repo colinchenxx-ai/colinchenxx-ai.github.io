@@ -72,3 +72,22 @@ nav a{font-size:15px}nav a span{font-size:11px;color:#b1c0ad}
   .opening-index,.scroll-cue{font-size:11px}
   .opening-brand small{font-size:10px}
 }
+
+/* ---------------------------------------------------------------------------
+   Night-sky opening: black sky, canvas starfield (site.js), soft nebula glow.
+   --------------------------------------------------------------------------- */
+.opening{background:#05060d;color:#f3f0e6}
+.opening-panel{background:radial-gradient(ellipse 80% 60% at 78% 28%,#141a33 0,transparent 70%),radial-gradient(ellipse 60% 50% at 10% 95%,#0f1a1c 0,transparent 70%),#05060d}
+.starfield{position:absolute;inset:0;width:100%;height:100%;display:block;transform:translateY(calc(var(--intro-progress) * 40px))}
+.nebula{position:absolute;width:min(70vw,900px);aspect-ratio:1;right:-12%;top:-18%;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#6d6fd022 0,#3b3f8a14 35%,transparent 68%);filter:blur(10px);pointer-events:none;
+  transform:translateY(calc(var(--intro-progress) * 70px))}
+.opening-copy>.eyebrow{color:#c9cde6;letter-spacing:3px}
+.opening h1>span{color:#f6f3ea}
+.opening h1>em{color:#f0cf8a;font-style:italic;text-shadow:0 0 28px #f0cf8a40}
+.opening-caption{color:#c4c8dc}
+.opening-brand{color:#f6f3ea}.opening-brand>span{color:#f0cf8a}
+.scroll-cue{color:#dcdff0}.scroll-cue:hover{color:#f0cf8a}.scroll-line{background:#c9cde63d}.scroll-line:after{background:#eef0fa}
+.opening-index{color:#9ea3bf}
+.language-switch{background:#f7f6f1f0}
+@media(prefers-reduced-motion:reduce){.starfield,.nebula{transform:none}}
