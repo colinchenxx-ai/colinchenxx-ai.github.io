@@ -1,41 +1,41 @@
-# colinchenxx-ai 的个人网站
+# Colin 的个人网站
 
-面向 GitHub Pages 的中英文个人主页，默认英文，右上角切换中文。无需安装依赖、购买域名或服务器。
+网址：https://colinchenxx-ai.github.io/
 
-首页包含随滚动渐隐、上移的整屏开场，点击向下箭头也可直接进入正文；支持鼠标、触屏和键盘。系统开启「减少动态效果」时，自动取消运动并缩短开场。
+中英双语个人主页，默认显示英文，右上角可以切换中文。开场是星空页面，开场以下的内容按访客的当地时间切换配色：白天（7:00–18:59）米白，晚上深蓝。
 
-## 修改内容
+## 怎么修改文字（在 GitHub 网页上操作）
 
-只需要编辑 `content.js` 中的文字。`en` 内填写英文，`zh` 内填写中文；两种语言需分别填写。所有 `[To add]` 和【待填写】均为占位内容，请在正式分享前替换为你自己的资料。邮箱与 GitHub 链接位于最外层，为两种语言共用。
+1. 打开 https://github.com/colinchenxx-ai/colinchenxx-ai.github.io
+2. 点开要改的文件，点右上角的铅笔图标（Edit this file）。
+3. 只改**英文双引号或单引号里面**的文字，引号、逗号、括号都不要动。
+4. 改完点 **Commit changes…**，再点一次 **Commit changes**。
+5. 等大约 1 分钟网站会自动更新。如果看到的还是旧内容，按 **Ctrl + F5** 刷新；浏览器缓存最多会让你多等约 10 分钟。
 
-首次访问默认英文；访客主动切换后，会在当前浏览器记住选择。语言按钮不会改变滚动位置。开屏文字位于 `site.js` 的 `translations.en` / `translations.zh` 中，可编辑 `openingOne`、`openingTwo`、`openingThree` 和 `openingCaption`。
+### 要改什么 → 改哪个文件
 
-- `name`：姓名；`headline`：一句话介绍；`about`：个人简介。
-- `skills`：技能或兴趣列表。
-- `education`：教育背景；`experience`：工作经历。
-- `projects`：项目作品。`url` 留空时不显示项目链接。
-- `contactNote`：联系说明；`email`：公开邮箱，留空不显示。
-- 复制数组里的 `{ ... }` 可以增加条目，条目之间用英文逗号分隔。
-- 将教育、工作或项目数组设为 `[]` 时，该栏目和导航会自动隐藏。
-- 文字放在英文双引号内；文字中的英文双引号需写成 `\"`，换行用 `\n`。
+| 想改的内容 | 文件 | 位置 |
+|---|---|---|
+| 名字、一句话介绍、关于我、技能、教育、经历、项目、联系说明 | `content.js` | `en: { … }` 是英文版，`zh: { … }` 是中文版，两边要分别改 |
+| 开场文字（Colin’s magical place 等） | `site.js` | 第 6 行（英文）和第 7 行（中文）里的 `welcome`、`openingOne`、`openingTwo`、`openingThree`、`openingCaption` |
+| 按钮、栏目名、导航等界面文字 | `site.js` | 同上两行里的其他项，比如 `explore`、`about`、`backToTop` |
+| PM2.5 报告页的标题和说明 | `pm25report/site.py` | `PAGE = """` 后面的 HTML 文字。改完要去 Actions 页面点 **Run workflow** 重新生成一次，或者等下周一自动更新 |
 
-## 首次发布
+### `content.js` 的写法
 
-1. 登录 GitHub，以 `colinchenxx-ai` 为所有者创建一个 **Public** 仓库，名称必须是 **colinchenxx-ai.github.io**。
-2. 将本目录内的 `index.html`、`styles.css`、`content.js`、`site.js` 上传到仓库根目录；也建议添加空文件 `.nojekyll` 和本说明。不要将整个外层文件夹作为一层子目录上传，也不要上传 ZIP 本身。
-3. 打开仓库 **Settings → Pages**。
-4. 在 **Build and deployment → Source** 选择 **Deploy from a branch**。
-5. 选择 **main** 分支、**/(root)** 文件夹，点击 **Save**。
-6. 等待 GitHub 部署完成，在 Pages 设置页点击 **Visit site**。
+- 一段文字里要换行，写 `\n`。
+- 文字里要用英文双引号，写成 `\"`。
+- 想加一条经历或项目：复制一整段 `{ … }`，贴在后面，两段之间用英文逗号 `,` 隔开。
+- 某个栏目不想显示：把它写成 `[]`，栏目和导航会自动隐藏。
+- `email` 留空 `""` 表示不公开邮箱。项目的 `url` 留空，就不显示项目链接。
 
-部署成功后的地址为 https://colinchenxx-ai.github.io/ 。本地文件生成不代表已经发布。
+改坏了也不用担心：GitHub 会保留每一个历史版本。打开文件，点 **History**，就能看到并恢复以前的版本。
 
-官方说明：https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+## 其他设置
 
-## 以后如何更新
+- **白天和晚上的切换时间**：在 `index.html` 开头那行 `h>=7&&h<19` 里，7 和 19 分别是白天开始和结束的小时。PM2.5 报告页在 `pm25report/site.py` 里也有同样的一行。
+- **颜色**：在 `styles.css` 最后的 “Day / night theme” 部分。`:root[data-theme=day]` 是白天的颜色，`:root[data-theme=night]` 是晚上的颜色。
 
-在 GitHub 仓库点击 `content.js` → 编辑（铅笔图标）→ 修改文字 → **Commit changes**。GitHub Pages 会重新发布。内容在公开仓库中，请只填愿意公开的信息。
+## PM2.5 周报
 
-## 本地预览
-
-直接双击 `index.html` 即可预览，不需要启动服务。样式和脚本全部使用相对路径，没有第三方字体、分析服务或外部代码依赖。
+每周一早上 9 点（温哥华时间），GitHub Actions 会自动抓取数据、生成报告并发布到 https://colinchenxx-ai.github.io/pm25/ 。详细说明见 [pm25report/README.md](pm25report/README.md)。

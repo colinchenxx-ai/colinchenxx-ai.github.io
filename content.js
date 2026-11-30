@@ -17,7 +17,7 @@ window.PROFILE = {
     contactNote: "Feel free to reach out on GitHub."
   },
   zh: {
-    name: "Colin",
+    name: "陈昊哲",
     headline: "UBC 环境工程专业学生，关注实验分析、数据与地图的交叉领域。",
     about: "我是 UBC 环境工程专业的学生，不过课外的我是个很随和的人。我特别喜欢唱歌，走到哪儿都能唱上几句。\n我是个十足的猫奴：不管什么品种的猫，见到了都要停下来打个招呼。\n我还喜欢拍照和旅游。去新的地方、拍新的照片，是我最喜欢的度过空闲时间的方式。",
     skills: ["ArcGIS", "MATLAB", "AutoCAD", "Excel（数据透视表、可视化）", "C 语言", "ICP-AES", "LECO 氧分析", "电解重量分析", "材料检测", "英语 / 普通话", "唱歌", "摄影", "旅游", "猫"],

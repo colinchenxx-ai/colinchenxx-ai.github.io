@@ -1,7 +1,7 @@
 """Write the static web page (index.html) that GitHub Pages serves.
 
-The styling mirrors the homepage (styles.css): off-white paper, deep green ink,
-terracotta accent, Georgia headings, square corners.
+The styling mirrors the homepage: a starry night-sky header, then content that
+follows the visitor's local time (off-white by day, soft navy by night).
 """
 from __future__ import annotations
 
@@ -19,40 +19,49 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#253c35">
+<meta name="theme-color" content="#05060d">
 <meta name="description" content="Weekly PM2.5 report for Metro Vancouver monitoring stations, updated automatically.">
-<title>PM2.5 Weekly Report · colinchenxx-ai</title>
+<title>PM2.5 Weekly Report · Colin</title>
+<script>/* same rule as the homepage: day = 07:00-18:59 local time */(function(){{var h=new Date().getHours();document.documentElement.setAttribute('data-theme',h>=7&&h<19?'day':'night');}})();</script>
 <style>
-  :root {{ --paper:#f7f6f1; --ink:#253c35; --muted:#5a6157; --body:#4b5249; --line:#d3d8cb; --accent:#bd7044; --accent-text:#a65d33;
-           --card:#edeee6; --card-line:#dfe3d6; --down:#4f7a62; }}
+  :root, :root[data-theme=night] {{
+    --paper:#10142a; --ink:#e9e7df; --muted:#a5abc4; --body:#c0c4d6; --line:#262c48;
+    --accent:#f0cf8a; --accent-text:#f0cf8a; --card:#171c36; --card-line:#272e4d;
+    --up:#f4a77a; --down:#8fc1e3; --btn-bg:#f0cf8a; --btn-fg:#0a0b12; --btn-hover:#f6dfab; }}
+  :root[data-theme=day] {{
+    --paper:#f7f6f1; --ink:#1c2238; --muted:#565b70; --body:#474c60; --line:#dcdbd2;
+    --accent:#c9a24a; --accent-text:#8a5d0f; --card:#eeede6; --card-line:#dfded5;
+    --up:#a3461f; --down:#2f6690; --btn-bg:#1c2238; --btn-fg:#ffffff; --btn-hover:#2f3758; }}
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:var(--paper); color:var(--ink);
          font-family:"Segoe UI","Microsoft YaHei",sans-serif; font-size:16px; line-height:1.75;
          -webkit-font-smoothing:antialiased; }}
   a {{ color:inherit; text-decoration:none; }}
-  a:hover {{ color:var(--accent); }}
+  a:hover {{ color:var(--accent-text); }}
   a:focus-visible {{ outline:3px solid var(--accent); outline-offset:4px; }}
 
-  .topbar {{ background:var(--ink); color:#edf0e4; }}
-  .topbar-inner {{ max-width:1080px; margin:0 auto; padding:18px 24px; display:flex;
-                  justify-content:space-between; align-items:center; gap:16px; }}
-  .wordmark {{ font-size:16px; font-weight:600; letter-spacing:2px; }}
-  .wordmark span {{ color:#9dafa0; margin:0 8px; font-weight:400; }}
-  .topbar a.home {{ font-size:15px; color:#e4eadc; border-bottom:1px solid #ffffff40; padding-bottom:2px; }}
-  .topbar a.home:hover {{ color:#f1bd8f; }}
+  /* starry header: always night, like the homepage opening */
+  .sky {{ position:relative; overflow:hidden; color:#f3f0e6;
+         background:radial-gradient(ellipse 80% 70% at 80% 20%,#141a33 0,transparent 70%),
+                    radial-gradient(ellipse 60% 60% at 5% 100%,#0f1a1c 0,transparent 70%),#05060d; }}
+  .sky canvas {{ position:absolute; inset:0; width:100%; height:100%; display:block; }}
+  .sky-inner {{ position:relative; max-width:1080px; margin:0 auto; padding:22px 24px 56px; }}
+  .topbar {{ display:flex; justify-content:space-between; align-items:center; gap:16px; }}
+  .wordmark {{ font-size:16px; font-weight:600; letter-spacing:2px; color:#f6f3ea; }}
+  .wordmark span {{ color:#f0cf8a; margin:0 8px; font-weight:400; }}
+  .home {{ font-size:15px; color:#dcdff0; border-bottom:1px solid #ffffff40; padding-bottom:2px; }}
+  .sky a:hover {{ color:#f0cf8a; }}
+  .eyebrow {{ font-size:12px; letter-spacing:1.6px; font-weight:600; margin:0; }}
+  .sky .eyebrow {{ color:#c9cde6; letter-spacing:3px; margin-top:64px; }}
+  h1 {{ font-family:Georgia,"Songti SC","SimSun",serif; font-weight:400; color:#f6f3ea;
+       font-size:clamp(38px,5vw,64px); line-height:1.15; letter-spacing:-1.5px; margin:18px 0 16px; }}
+  h1 em {{ color:#f0cf8a; text-shadow:0 0 28px #f0cf8a40; }}
+  .lede {{ color:#c4c8dc; font-size:18px; max-width:680px; margin:0; }}
+  .meta {{ margin:20px 0 0; font-size:13px; letter-spacing:1px; color:#a9afc6; }}
+  .meta b {{ color:#f6f3ea; font-weight:600; }}
 
   main {{ max-width:1080px; margin:0 auto; padding:0 24px; }}
-  .eyebrow {{ font-size:12px; letter-spacing:1.6px; font-weight:600; margin:0; }}
-  header.hero {{ padding:64px 0 40px; }}
-  header.hero .eyebrow {{ color:var(--accent-text); }}
-  h1 {{ font-family:Georgia,"Songti SC","SimSun",serif; font-weight:400;
-       font-size:clamp(38px,5vw,64px); line-height:1.15; letter-spacing:-1.5px; margin:18px 0 16px; }}
-  h1 .dot {{ color:var(--accent); }}
-  .lede {{ color:var(--body); font-size:18px; max-width:680px; margin:0; }}
-  .meta {{ margin-top:20px; font-size:13px; letter-spacing:1px; color:var(--muted); }}
-  .meta b {{ color:var(--ink); font-weight:600; }}
-
-  .stats {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:8px 0 0; }}
+  .stats {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:40px 0 0; }}
   .stat {{ background:var(--card); border:1px solid var(--card-line); padding:18px 22px; }}
   .stat span {{ display:block; font-size:12px; line-height:1.45; letter-spacing:1.2px; color:var(--muted); text-transform:uppercase; }}
   .stat b {{ display:block; font:400 38px/1.2 Georgia,serif; margin-top:6px; }}
@@ -61,8 +70,7 @@ PAGE = """<!doctype html>
   .section {{ display:grid; grid-template-columns:170px minmax(0,1fr); gap:32px;
              padding:52px 0; border-top:1px solid var(--line); margin-top:52px; }}
   .section + .section {{ margin-top:0; }}
-  .section-number {{ font-size:12px; letter-spacing:1.4px; color:var(--muted); text-transform:uppercase; }}
-  h2 {{ font-size:28px; font-weight:500; margin:8px 0 0; }}
+  h2 {{ font-size:28px; font-weight:500; margin:0; }}
 
   .alerts {{ list-style:none; margin:0; padding:0; }}
   .alerts li {{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px;
@@ -70,24 +78,22 @@ PAGE = """<!doctype html>
   .alerts li:first-child {{ padding-top:0; }}
   .alerts .name {{ font-weight:600; flex:1 1 220px; }}
   .alerts .chg {{ font:20px Georgia,serif; min-width:64px; }}
-  .alerts .up .chg {{ color:var(--accent-text); }}
+  .alerts .up .chg {{ color:var(--up); }}
   .alerts .dn .chg {{ color:var(--down); }}
   .alerts .vals {{ color:var(--muted); font-size:15px; }}
   .calm {{ margin:0; color:var(--muted); }}
 
   figure {{ margin:0; }}
-  figure img {{ display:block; width:100%; height:auto; background:#fff;
-               border:1px solid var(--card-line); }}
+  figure img {{ display:block; width:100%; height:auto; background:#fff; border:1px solid var(--card-line); }}
   figcaption {{ font-size:14px; color:var(--muted); margin-top:10px; }}
-  .button {{ display:inline-flex; gap:28px; align-items:center; margin-top:24px; background:var(--ink);
-            color:#fff; padding:13px 22px; font-size:15px; }}
-  .button:hover {{ color:#fff; background:#41584e; }}
+  .button {{ display:inline-flex; gap:28px; align-items:center; margin-top:24px; background:var(--btn-bg);
+            color:var(--btn-fg); padding:13px 22px; font-size:15px; }}
+  .button:hover {{ color:var(--btn-fg); background:var(--btn-hover); }}
 
   .archive {{ list-style:none; margin:0; padding:0; columns:2; column-gap:32px; }}
   .archive li {{ break-inside:avoid; border-bottom:1px solid var(--line); }}
   .archive a {{ display:flex; justify-content:space-between; padding:10px 0; font-size:16px; }}
   .archive a span {{ color:var(--muted); font-size:14px; }}
-  .archive a:hover span {{ color:var(--accent); }}
 
   .notes p {{ margin:0 0 14px; font-size:16px; color:var(--body); }}
   .notes b {{ color:var(--ink); font-weight:600; }}
@@ -101,27 +107,28 @@ PAGE = """<!doctype html>
     .archive {{ columns:1; }}
   }}
   @media (max-width:420px) {{
-    .stat {{ padding:14px 16px; }}
-    .stat b {{ font-size:28px; }}
-    header.hero {{ padding:44px 0 28px; }}
+    .stat {{ padding:14px 16px; }} .stat b {{ font-size:28px; }}
+    .sky .eyebrow {{ margin-top:44px; }} .home {{ font-size:14px; }}
   }}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-inner">
-  <a class="wordmark" href="../">C<span>/</span>PROJECTS</a>
-  <a class="home" href="../#projects">← Back to homepage</a>
-</div></div>
-<main>
-<header class="hero">
-  <p class="eyebrow">PROJECT · GIS · AUTOMATION</p>
-  <h1>Vancouver PM2.5 Weekly Report<span class="dot">.</span></h1>
-  <p class="lede">Hourly PM2.5 from every Metro Vancouver and Lower Fraser Valley monitoring
-  station, summarised each week and mapped. Stations whose 7-day mean shifts sharply from
-  the week before are flagged.</p>
-  <p class="meta"><b>{period}</b> &nbsp;·&nbsp; UPDATED EVERY MONDAY</p>
+<header class="sky">
+  <canvas aria-hidden="true"></canvas>
+  <div class="sky-inner">
+    <div class="topbar">
+      <a class="wordmark" href="../">C<span>.</span>PROJECTS</a>
+      <a class="home" href="../#projects">← Back to homepage</a>
+    </div>
+    <p class="eyebrow">PROJECT · GIS · AUTOMATION</p>
+    <h1>Vancouver PM2.5 Weekly <em>Report.</em></h1>
+    <p class="lede">Hourly PM2.5 from every Metro Vancouver and Lower Fraser Valley monitoring
+    station, summarised each week and mapped. Stations whose 7-day mean shifts sharply from
+    the week before are flagged.</p>
+    <p class="meta"><b>{period}</b> &nbsp;·&nbsp; UPDATED EVERY MONDAY</p>
+  </div>
 </header>
-
+<main>
 <div class="stats">
   <div class="stat"><span>Network 7-day mean</span><b>{net:.1f}<small>µg/m³</small></b></div>
   <div class="stat"><span>Previous week</span><b>{prev:.1f}<small>µg/m³</small></b></div>
@@ -130,12 +137,12 @@ PAGE = """<!doctype html>
 </div>
 
 <section class="section">
-  <div class="section-heading"><span class="section-number">01 / Alerts</span><h2>This week</h2></div>
+  <div class="section-heading"><h2>This week</h2></div>
   <div>{alerts}</div>
 </section>
 
 <section class="section">
-  <div class="section-heading"><span class="section-number">02 / Map</span><h2>Station map</h2></div>
+  <div class="section-heading"><h2>Station map</h2></div>
   <div><figure>
     <a href="latest.png" target="_blank" rel="noopener"><img src="latest.png" alt="Map of 7-day mean PM2.5 at each monitoring station, with week-over-week change"></a>
     <figcaption>Colour shows the 7-day mean; triangles mark significant increases (▲) or decreases (▼). Click the map to open it full size.</figcaption>
@@ -144,12 +151,12 @@ PAGE = """<!doctype html>
 </section>
 
 <section class="section">
-  <div class="section-heading"><span class="section-number">03 / Archive</span><h2>Past reports</h2></div>
+  <div class="section-heading"><h2>Past reports</h2></div>
   <ul class="archive">{archive}</ul>
 </section>
 
 <section class="section notes">
-  <div class="section-heading"><span class="section-number">04 / Method</span><h2>About the data</h2></div>
+  <div class="section-heading"><h2>About the data</h2></div>
   <div>
     <p><b>Anomaly rule.</b> The 7-day mean changes by at least {pct:.0%} and at least {absd:g} µg/m³
     from the previous 7 days, with ≥{comp:.0%} valid hours in both weeks.</p>
@@ -158,8 +165,54 @@ PAGE = """<!doctype html>
   </div>
 </section>
 
-<footer><span>colinchenxx-ai · PM2.5 Weekly Report</span><a href="../">Homepage ↑</a></footer>
+<footer><span>Colin · PM2.5 Weekly Report</span><a href="../">Homepage ↑</a></footer>
 </main>
+<script>
+/* Twinkling stars in the header (static under reduced motion, paused off screen). */
+(function () {{
+  var canvas = document.querySelector('.sky canvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tints = ['#ffffff', '#ffffff', '#dfe8ff', '#fff1d6'], stars = [], w = 0, h = 0, run = false, raf = 0;
+  function seed() {{
+    var dpr = Math.min(2, devicePixelRatio || 1), b = canvas.getBoundingClientRect();
+    w = b.width; h = b.height; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = [];
+    for (var i = 0, n = Math.min(400, Math.round(w * h / 2300)); i < n; i++) {{
+      var bright = Math.random() < 0.07;
+      stars.push({{x: Math.random() * w, y: Math.random() * h, r: bright ? 1.2 + Math.random() : 0.3 + Math.random() * 0.9,
+                  a: bright ? 0.9 : 0.25 + Math.random() * 0.6, s: 0.4 + Math.random() * 1.6,
+                  p: Math.random() * 6.283, c: tints[Math.floor(Math.random() * tints.length)], bright: bright}});
+    }}
+  }}
+  function draw(t) {{
+    ctx.clearRect(0, 0, w, h);
+    stars.forEach(function (s) {{
+      var tw = still ? 1 : 0.6 + 0.4 * Math.sin(t / 1000 * s.s + s.p);
+      ctx.globalAlpha = s.a * tw; ctx.fillStyle = s.c;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      if (s.bright) {{
+        var g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
+        g.addColorStop(0, 'rgba(225,232,255,0.35)'); g.addColorStop(1, 'rgba(225,232,255,0)');
+        ctx.globalAlpha = tw; ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 5, 0, 6.283); ctx.fill();
+      }}
+    }});
+    ctx.globalAlpha = 1;
+  }}
+  function frame(t) {{ draw(t); raf = run ? requestAnimationFrame(frame) : 0; }}
+  function set(on) {{ on = on && !still && !document.hidden;
+    if (on && !run) {{ run = true; raf = requestAnimationFrame(frame); }}
+    else if (!on) {{ run = false; cancelAnimationFrame(raf); draw(performance.now()); }} }}
+  seed(); draw(0);
+  var visible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {{ visible = e[0].isIntersecting; set(visible); }}).observe(canvas);
+  document.addEventListener('visibilitychange', function () {{ set(visible); }});
+  addEventListener('resize', function () {{ seed(); draw(performance.now()); }});
+  set(true);
+}})();
+</script>
 </body>
 </html>
 """

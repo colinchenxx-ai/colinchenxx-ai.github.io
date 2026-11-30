@@ -93,42 +93,52 @@ nav a{font-size:15px}nav a span{font-size:11px;color:#b1c0ad}
 @media(prefers-reduced-motion:reduce){.starfield,.nebula{transform:none}}
 
 /* ---------------------------------------------------------------------------
-   Night theme for the whole page, matching the starry opening.
-   Gold (#f0cf8a) replaces terracotta as the accent.
+   Day / night theme for everything below the opening.
+   The opening is always a black night sky. The rest follows the visitor's
+   local time: html[data-theme] is set in <head> (day = 07:00-18:59).
    --------------------------------------------------------------------------- */
-:root{--paper:#07080f;--ink:#ebe8de;--muted:#9da3ba;--line:#1d2235;--accent:#f0cf8a;--accent-text:#f0cf8a;--surface:#0d1020;--surface-line:#1d2338}
-body{background:#07080f;color:var(--ink)}
-a:hover{color:#f0cf8a}
-.skip,.noscript{background:#0d1020;color:var(--ink)}
-/* faint fixed star dust behind the content */
-.site-shell{background-color:#07080f;
-  background-image:radial-gradient(1px 1px at 23px 41px,#ffffff59 50%,transparent 51%),radial-gradient(1px 1px at 141px 87px,#ffffff40 50%,transparent 51%),radial-gradient(1.5px 1.5px at 211px 173px,#dfe8ff4d 50%,transparent 51%),radial-gradient(1px 1px at 77px 219px,#ffffff33 50%,transparent 51%),radial-gradient(1px 1px at 263px 29px,#fff1d640 50%,transparent 51%);
+:root,:root[data-theme=night]{
+  --paper:#10142a;--ink:#e9e7df;--muted:#a5abc4;--line:#262c48;--accent:#f0cf8a;--accent-text:#f0cf8a;
+  --surface:#171c36;--surface-line:#272e4d;--body-text:#c0c4d6;--tag-border:#323a5c;--timeline:#2c3352;
+  --proj-num:#3c4570;--btn-bg:#f0cf8a;--btn-fg:#0a0b12;--btn-hover:#f6dfab;--underline:#f0cf8a88;
+  --dust:#ffffff38;--switch-bg:#171c36e6;--switch-border:#323a5c;--switch-fg:#a5abc4;--switch-on:#ffffff}
+:root[data-theme=day]{
+  --paper:#f7f6f1;--ink:#1c2238;--muted:#565b70;--line:#dcdbd2;--accent:#c9a24a;--accent-text:#8a5d0f;
+  --surface:#eeede6;--surface-line:#dfded5;--body-text:#474c60;--tag-border:#c9c8bf;--timeline:#cfcec4;
+  --proj-num:#b9bcc8;--btn-bg:#1c2238;--btn-fg:#ffffff;--btn-hover:#2f3758;--underline:#1c223866;
+  --dust:transparent;--switch-bg:#f7f6f1f0;--switch-border:#dcdbd2;--switch-fg:#565b70;--switch-on:#1c2238}
+/* sidebar is a slice of night sky in both themes */
+:root{--side:#0c1022;--side-text:#e6e4dc;--side-muted:#a9afc6;--side-dim:#7d84a3;--gold:#f0cf8a}
+
+body{background:var(--paper);color:var(--ink)}
+a:hover{color:var(--accent-text)}
+.skip,.noscript{background:var(--surface);color:var(--ink)}
+.site-shell{background-color:var(--paper);
+  background-image:radial-gradient(1px 1px at 23px 41px,var(--dust) 50%,transparent 51%),radial-gradient(1px 1px at 141px 87px,var(--dust) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 211px 173px,var(--dust) 50%,transparent 51%),radial-gradient(1px 1px at 77px 219px,var(--dust) 50%,transparent 51%);
   background-size:290px 260px;background-attachment:fixed}
 .site-shell main{position:relative;z-index:1}
-/* sidebar */
-.sidebar{background:#0a0c17;color:#e6e4dc;border-right:1px solid #161a2b;z-index:2}
-.wordmark span{color:#7d84a3}
-.monogram{border-color:#3a4166;color:#f0cf8a;box-shadow:0 0 30px #f0cf8a14 inset}
-.identity .eyebrow,.handle,.sidebar-bottom{color:#a9afc6}
-nav a{border-bottom-color:#ffffff12}nav a span{color:#7d84a3}
-nav a[aria-current],nav a:hover{color:#f0cf8a}
-.dot{background:#f0cf8a;box-shadow:0 0 8px #f0cf8a}
-/* content */
-.hero-body>.eyebrow{color:#f0cf8a}
-.tagline,.description{color:#b9bdd0}
+.sidebar{background:var(--side);color:var(--side-text);border-right:1px solid #161a2b;z-index:2}
+.sidebar a:hover,nav a[aria-current],nav a:hover{color:var(--gold)}
+.wordmark span{color:var(--side-dim)}
+.monogram{border-color:#3a4166;color:var(--gold);box-shadow:0 0 30px #f0cf8a14 inset}
+.identity .eyebrow,.handle,.sidebar-bottom{color:var(--side-muted)}
+nav a{border-bottom-color:#ffffff12}nav a span{color:var(--side-dim)}
+.dot{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.hero-body>.eyebrow{color:var(--accent-text)}
+.profile-title>.period{color:var(--accent)}
+.tagline,.description{color:var(--body-text)}
 .intro{color:var(--ink)}
-.button{background:#f0cf8a;color:#0a0b12}.button:hover{background:#f6dfab;color:#0a0b12}
-.text-link{border-bottom-color:#ebe8de66}
-.tags span{border-color:#2a3150;background:#0d1020;color:#d9d7cf}
-.timeline-item{border-left-color:#262c45}
-.timeline-item:before{background:#f0cf8a;box-shadow:0 0 10px #f0cf8a88}
-.project{background:#0d1020;border-color:#1d2338}
-.project-number{color:#353d60}
-.project a,.contact-links a{border-bottom-color:#f0cf8a88}
+.button{background:var(--btn-bg);color:var(--btn-fg)}.button:hover{background:var(--btn-hover);color:var(--btn-fg)}
+.text-link{border-bottom-color:var(--underline)}
+.tags span{border-color:var(--tag-border);background:var(--surface);color:var(--ink)}
+.timeline-item{border-left-color:var(--timeline)}
+.timeline-item:before{background:var(--accent);box-shadow:0 0 10px #f0cf8a66}
+.project{background:var(--surface);border-color:var(--surface-line)}
+.project-number{color:var(--proj-num)}
+.project a,.contact-links a{border-bottom-color:var(--underline)}
 .contact .section-content>p:first-child{font-size:18px;color:var(--ink);margin-top:0}
 .section-heading h2{margin-top:0}
-/* language switch */
-.language-switch{background:#0d1020e6;border-color:#2a3150;color:var(--ink);box-shadow:none;backdrop-filter:blur(6px)}
-.language-switch button{color:#9da3ba}
-.language-switch button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px #f0cf8a}
-.language-switch>span{color:#4a5070}
+.language-switch{background:var(--switch-bg);border-color:var(--switch-border);color:var(--ink);box-shadow:none;backdrop-filter:blur(6px)}
+.language-switch button{color:var(--switch-fg)}
+.language-switch button[aria-pressed=true]{color:var(--switch-on);box-shadow:inset 0 -2px var(--accent)}
+.language-switch>span{color:var(--tag-border)}
