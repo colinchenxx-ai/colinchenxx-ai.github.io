@@ -22,7 +22,12 @@ PAGE = """<!doctype html>
 <meta name="theme-color" content="#05060d">
 <meta name="description" content="Weekly PM2.5 report for Metro Vancouver monitoring stations, updated automatically.">
 <title>PM2.5 Weekly Report · Colin</title>
-<script>/* same rule as the homepage: day = 07:00-18:59 local time */(function(){{var h=new Date().getHours();document.documentElement.setAttribute('data-theme',h>=7&&h<19?'day':'night');}})();</script>
+<script>/* theme: day = 07:00-18:59 local time (same rule as the homepage).
+   language: shared with the homepage through localStorage "profile-language". */
+(function(){{var d=document.documentElement,h=new Date().getHours(),l='en';
+d.setAttribute('data-theme',h>=7&&h<19?'day':'night');
+try{{if(localStorage.getItem('profile-language')==='zh')l='zh';}}catch(e){{}}
+d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';}})();</script>
 <style>
   :root, :root[data-theme=night] {{
     --paper:#10142a; --ink:#e9e7df; --muted:#a5abc4; --body:#c0c4d6; --line:#262c48;
@@ -32,13 +37,15 @@ PAGE = """<!doctype html>
     --paper:#f7f6f1; --ink:#1c2238; --muted:#565b70; --body:#474c60; --line:#dcdbd2;
     --accent:#c9a24a; --accent-text:#8a5d0f; --card:#eeede6; --card-line:#dfded5;
     --up:#a3461f; --down:#2f6690; --btn-bg:#1c2238; --btn-fg:#ffffff; --btn-hover:#2f3758; }}
+  /* bilingual text: every phrase exists as .en and .zh, one is hidden */
+  :root:not([data-lang=zh]) .zh, :root[data-lang=zh] .en {{ display:none !important; }}
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:var(--paper); color:var(--ink);
          font-family:"Segoe UI","Microsoft YaHei",sans-serif; font-size:16px; line-height:1.75;
          -webkit-font-smoothing:antialiased; }}
   a {{ color:inherit; text-decoration:none; }}
   a:hover {{ color:var(--accent-text); }}
-  a:focus-visible {{ outline:3px solid var(--accent); outline-offset:4px; }}
+  a:focus-visible, button:focus-visible {{ outline:3px solid var(--accent); outline-offset:4px; }}
 
   /* starry header: always night, like the homepage opening */
   .sky {{ position:relative; overflow:hidden; color:#f3f0e6;
@@ -46,16 +53,24 @@ PAGE = """<!doctype html>
                     radial-gradient(ellipse 60% 60% at 5% 100%,#0f1a1c 0,transparent 70%),#05060d; }}
   .sky canvas {{ position:absolute; inset:0; width:100%; height:100%; display:block; }}
   .sky-inner {{ position:relative; max-width:1080px; margin:0 auto; padding:22px 24px 56px; }}
-  .topbar {{ display:flex; justify-content:space-between; align-items:center; gap:16px; }}
+  .topbar {{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }}
+  .topbar-right {{ display:flex; align-items:center; gap:18px; }}
   .wordmark {{ font-size:16px; font-weight:600; letter-spacing:2px; color:#f6f3ea; }}
-  .wordmark span {{ color:#f0cf8a; margin:0 8px; font-weight:400; }}
+  .wordmark span.dot {{ color:#f0cf8a; margin:0 8px; font-weight:400; }}
   .home {{ font-size:15px; color:#dcdff0; border-bottom:1px solid #ffffff40; padding-bottom:2px; }}
   .sky a:hover {{ color:#f0cf8a; }}
+  .lang {{ display:flex; align-items:center; gap:4px; padding:3px 6px; border:1px solid #ffffff2e;
+          background:#ffffff0d; border-radius:2px; font-size:13px; }}
+  .lang button {{ font:inherit; border:0; background:transparent; color:#a9afc6; cursor:pointer;
+                 padding:5px 7px; min-width:36px; min-height:30px; }}
+  .lang button[aria-pressed=true] {{ color:#fff; font-weight:700; box-shadow:inset 0 -2px #f0cf8a; }}
+  .lang > span {{ color:#4a5070; }}
   .eyebrow {{ font-size:12px; letter-spacing:1.6px; font-weight:600; margin:0; }}
   .sky .eyebrow {{ color:#c9cde6; letter-spacing:3px; margin-top:64px; }}
   h1 {{ font-family:Georgia,"Songti SC","SimSun",serif; font-weight:400; color:#f6f3ea;
        font-size:clamp(38px,5vw,64px); line-height:1.15; letter-spacing:-1.5px; margin:18px 0 16px; }}
-  h1 em {{ color:#f0cf8a; text-shadow:0 0 28px #f0cf8a40; }}
+  :root[data-lang=zh] h1 {{ letter-spacing:0; }}
+  h1 em {{ font-style:normal; color:#f0cf8a; text-shadow:0 0 28px #f0cf8a40; }}
   .lede {{ color:#c4c8dc; font-size:18px; max-width:680px; margin:0; }}
   .meta {{ margin:20px 0 0; font-size:13px; letter-spacing:1px; color:#a9afc6; }}
   .meta b {{ color:#f6f3ea; font-weight:600; }}
@@ -63,7 +78,7 @@ PAGE = """<!doctype html>
   main {{ max-width:1080px; margin:0 auto; padding:0 24px; }}
   .stats {{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:40px 0 0; }}
   .stat {{ background:var(--card); border:1px solid var(--card-line); padding:18px 22px; }}
-  .stat span {{ display:block; font-size:12px; line-height:1.45; letter-spacing:1.2px; color:var(--muted); text-transform:uppercase; }}
+  .stat > span {{ display:block; font-size:12px; line-height:1.45; letter-spacing:1.2px; color:var(--muted); text-transform:uppercase; }}
   .stat b {{ display:block; font:400 38px/1.2 Georgia,serif; margin-top:6px; }}
   .stat small {{ font:15px "Segoe UI",sans-serif; color:var(--muted); margin-left:4px; }}
 
@@ -106,9 +121,12 @@ PAGE = """<!doctype html>
     .section-heading {{ margin-bottom:22px; }}
     .archive {{ columns:1; }}
   }}
+  @media (max-width:520px) {{
+    .topbar-right {{ width:100%; justify-content:space-between; }}
+  }}
   @media (max-width:420px) {{
     .stat {{ padding:14px 16px; }} .stat b {{ font-size:28px; }}
-    .sky .eyebrow {{ margin-top:44px; }} .home {{ font-size:14px; }}
+    .sky .eyebrow {{ margin-top:40px; }} .home {{ font-size:14px; }}
   }}
 </style>
 </head>
@@ -117,57 +135,81 @@ PAGE = """<!doctype html>
   <canvas aria-hidden="true"></canvas>
   <div class="sky-inner">
     <div class="topbar">
-      <a class="wordmark" href="../">C<span>.</span>PROJECTS</a>
-      <a class="home" href="../#projects">← Back to homepage</a>
+      <a class="wordmark" href="../">C<span class="dot">.</span><span class="en">PROJECTS</span><span class="zh">项目</span></a>
+      <div class="topbar-right">
+        <a class="home" href="../#projects"><span class="en">← Back to homepage</span><span class="zh">← 返回主页</span></a>
+        <div class="lang" role="group" aria-label="Language / 语言">
+          <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-set-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+        </div>
+      </div>
     </div>
-    <p class="eyebrow">PROJECT · GIS · AUTOMATION</p>
-    <h1>Vancouver PM2.5 Weekly <em>Report</em></h1>
-    <p class="lede">Hourly PM2.5 from every Metro Vancouver and Lower Fraser Valley monitoring
+    <p class="eyebrow"><span class="en">PROJECT · GIS · AUTOMATION</span><span class="zh">项目 · GIS · 自动化</span></p>
+    <h1><span class="en">Vancouver PM2.5 Weekly <em>Report</em></span><span class="zh">温哥华 PM2.5 <em>周报</em></span></h1>
+    <p class="lede"><span class="en">Hourly PM2.5 from every Metro Vancouver and Lower Fraser Valley monitoring
     station, summarised each week and mapped. Stations whose 7-day mean shifts sharply from
-    the week before are flagged.</p>
-    <p class="meta"><b>{period}</b> &nbsp;·&nbsp; UPDATED EVERY MONDAY</p>
+    the week before are flagged.</span><span class="zh">汇总 Metro Vancouver 和菲沙河谷下游所有监测站的逐小时 PM2.5 数据，每周生成一份地图报告，并标出 7 天均值较上周变化明显的站点。</span></p>
+    <p class="meta"><b><span class="en">{period}</span><span class="zh">{period_zh}</span></b> &nbsp;·&nbsp; <span class="en">UPDATED EVERY MONDAY</span><span class="zh">每周一更新</span></p>
   </div>
 </header>
 <main>
 <div class="stats">
-  <div class="stat"><span>Network 7-day mean</span><b>{net:.1f}<small>µg/m³</small></b></div>
-  <div class="stat"><span>Previous week</span><b>{prev:.1f}<small>µg/m³</small></b></div>
-  <div class="stat"><span>Significant changes</span><b>{n_anom}</b></div>
-  <div class="stat"><span>Days over {obj:g} µg/m³</span><b>{n_exc}</b></div>
+  <div class="stat"><span><span class="en">Network 7-day mean</span><span class="zh">全网 7 天均值</span></span><b>{net:.1f}<small>µg/m³</small></b></div>
+  <div class="stat"><span><span class="en">Previous week</span><span class="zh">上周均值</span></span><b>{prev:.1f}<small>µg/m³</small></b></div>
+  <div class="stat"><span><span class="en">Significant changes</span><span class="zh">显著变化站点</span></span><b>{n_anom}</b></div>
+  <div class="stat"><span><span class="en">Days over {obj:g} µg/m³</span><span class="zh">超过 {obj:g} µg/m³ 的天数</span></span><b>{n_exc}</b></div>
 </div>
 
 <section class="section">
-  <div class="section-heading"><h2>This week</h2></div>
+  <div class="section-heading"><h2><span class="en">This week</span><span class="zh">本周异常</span></h2></div>
   <div>{alerts}</div>
 </section>
 
 <section class="section">
-  <div class="section-heading"><h2>Station map</h2></div>
+  <div class="section-heading"><h2><span class="en">Station map</span><span class="zh">站点地图</span></h2></div>
   <div><figure>
     <a href="latest.png" target="_blank" rel="noopener"><img src="latest.png" alt="Map of 7-day mean PM2.5 at each monitoring station, with week-over-week change"></a>
-    <figcaption>Colour shows the 7-day mean; triangles mark significant increases (▲) or decreases (▼). Click the map to open it full size.</figcaption>
+    <figcaption><span class="en">Colour shows the 7-day mean; triangles mark significant increases (▲) or decreases (▼). Click the map to open it full size.</span><span class="zh">颜色表示 7 天均值，三角形表示显著上升（▲）或下降（▼）。点击地图可查看大图。地图和 PDF 报告为英文。</span></figcaption>
   </figure>
-  <a class="button" href="{pdf}"><span>Download full PDF report</span><span>↘</span></a></div>
+  <a class="button" href="{pdf}"><span><span class="en">Download full PDF report</span><span class="zh">下载完整 PDF 报告</span></span><span>↘</span></a></div>
 </section>
 
 <section class="section">
-  <div class="section-heading"><h2>Past reports</h2></div>
+  <div class="section-heading"><h2><span class="en">Past reports</span><span class="zh">往期报告</span></h2></div>
   <ul class="archive">{archive}</ul>
 </section>
 
 <section class="section notes">
-  <div class="section-heading"><h2>About the data</h2></div>
+  <div class="section-heading"><h2><span class="en">About the data</span><span class="zh">数据说明</span></h2></div>
   <div>
-    <p><b>Anomaly rule.</b> The 7-day mean changes by at least {pct:.0%} and at least {absd:g} µg/m³
+    <p class="en"><b>Anomaly rule.</b> The 7-day mean changes by at least {pct:.0%} and at least {absd:g} µg/m³
     from the previous 7 days, with ≥{comp:.0%} valid hours in both weeks.</p>
-    <p><b>Data.</b> BC Ministry of Environment &amp; Climate Change Strategy / Metro Vancouver,
+    <p class="zh"><b>异常规则。</b>7 天均值与前 7 天相比，变化至少 {pct:.0%}，且至少 {absd:g} µg/m³；两周的有效小时数都需达到 {comp:.0%} 以上。</p>
+    <p class="en"><b>Data.</b> BC Ministry of Environment &amp; Climate Change Strategy / Metro Vancouver,
     unverified real-time hourly data. Basemap: Esri, HERE, Garmin, © OpenStreetMap contributors.</p>
+    <p class="zh"><b>数据来源。</b>BC 省环境与气候变化战略部 / Metro Vancouver 发布的未经校验的实时逐小时数据。底图：Esri、HERE、Garmin、© OpenStreetMap 贡献者。</p>
   </div>
 </section>
 
-<footer><span>Colin · PM2.5 Weekly Report</span><a href="../">Homepage ↑</a></footer>
+<footer><span><span class="en">Colin · PM2.5 Weekly Report</span><span class="zh">陈昊哲 · PM2.5 周报</span></span><a href="../"><span class="en">Homepage ↑</span><span class="zh">返回主页 ↑</span></a></footer>
 </main>
 <script>
+/* Language switch: same setting as the homepage, remembered in this browser. */
+(function () {{
+  var titles = {{en: 'PM2.5 Weekly Report · Colin', zh: 'PM2.5 周报 · 陈昊哲'}};
+  function apply(l) {{
+    var d = document.documentElement;
+    d.setAttribute('data-lang', l); d.lang = l === 'zh' ? 'zh-CN' : 'en'; document.title = titles[l];
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {{
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l)); }});
+  }}
+  apply(document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en');
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      var l = b.getAttribute('data-set-lang'); apply(l);
+      try {{ localStorage.setItem('profile-language', l); }} catch (e) {{}}
+    }});
+  }});
+}})();
 /* Twinkling stars in the header (static under reduced motion, paused off screen). */
 (function () {{
   var canvas = document.querySelector('.sky canvas');
@@ -228,10 +270,12 @@ def write_site(r: WeeklyReport, out_dir: Path, pdf_name: str) -> None:
                      f'<span class="vals">{s["prev_mean"]:.1f} → {s["this_mean"]:.1f} µg/m³</span></li>')
     for _, s in r.exceedances.iterrows():
         items.append(f'<li class="up"><span class="name">{html.escape(s["station"])}</span>'
-                     f'<span class="chg">{s["days_over_objective"]} d</span>'
-                     f'<span class="vals">above {config.DAILY_OBJECTIVE:g} µg/m³ (BC 24-h objective)</span></li>')
+                     f'<span class="chg">{s["days_over_objective"]} <span class="en">d</span><span class="zh">天</span></span>'
+                     f'<span class="vals"><span class="en">above {config.DAILY_OBJECTIVE:g} µg/m³ (BC 24-h objective)</span>'
+                     f'<span class="zh">高于 {config.DAILY_OBJECTIVE:g} µg/m³（BC 省 24 小时目标值）</span></span></li>')
     alerts = (f'<ul class="alerts">{"".join(items)}</ul>' if items
-              else '<p class="calm">No significant week-over-week changes this week.</p>')
+              else '<p class="calm"><span class="en">No significant week-over-week changes this week.</span>'
+                   '<span class="zh">本周没有显著的环比变化。</span></p>')
 
     pdfs = sorted(out_dir.glob("pm25-report-*.pdf"), reverse=True)
     archive = "".join(
@@ -239,9 +283,11 @@ def write_site(r: WeeklyReport, out_dir: Path, pdf_name: str) -> None:
         for p in pdfs)
 
     fmt = "%b %d, %Y"
-    period = f"{(r.this_start + pd.Timedelta(hours=1)):{fmt}} – {r.end:{fmt}}".upper()
+    start = r.this_start + pd.Timedelta(hours=1)
+    period = f"{start:{fmt}} – {r.end:{fmt}}".upper()
+    period_zh = f"{start.year} 年 {start.month} 月 {start.day} 日 – {r.end.year} 年 {r.end.month} 月 {r.end.day} 日"
     (out_dir / "index.html").write_text(PAGE.format(
-        period=period, net=st["this_mean"].mean(), prev=st["prev_mean"].mean(),
+        period=period, period_zh=period_zh, net=st["this_mean"].mean(), prev=st["prev_mean"].mean(),
         n_anom=len(r.anomalies), n_exc=int(st["days_over_objective"].sum()),
         obj=config.DAILY_OBJECTIVE, alerts=alerts, pdf=pdf_name, archive=archive,
         pct=config.REL_CHANGE_THRESHOLD, absd=config.ABS_CHANGE_THRESHOLD,
