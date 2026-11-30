@@ -8,20 +8,20 @@ window.PROFILE = {
   github: "https://github.com/colinchenxx-ai",
   en: {
     name: "Colin",
-    headline: "Environmental Engineering student at UBC, interested in where lab analysis, data and maps meet.",
-    about: "I'm an Environmental Engineering student at UBC, but outside of class I'm a pretty easygoing person. I love to sing, and I'll happily sing just about anywhere.\nI'm a big cat person: any cat, any breed, I'll stop to say hi.\nI also love taking photos and travelling. New places and new pictures are my favourite way to spend free time.",
+    headline: "Environmental Engineering student at UBC, interested in lab analysis, data and maps.",
+    about: "I'm an Environmental Engineering student at UBC, but outside of class I'm a pretty easygoing person. I'll happily sing a bit just about anywhere.\nI'm a big cat person: any cat, any breed\nI also love photography and travelling. New places and new pictures are my favourite way to spend free time.",
     skills: ["ArcGIS", "MATLAB", "AutoCAD", "Excel (pivot tables, visualization)", "C", "ICP-AES", "LECO oxygen analysis", "Electrogravimetric analysis", "Materials testing", "English / Mandarin", "Singing", "Photography", "Travel", "Cats"],
-    education: [{period: "Expected graduation 2029", title: "University of British Columbia", subtitle: "Bachelor of Applied Science · Environmental Engineering", description: "Relevant coursework: Introduction to Programming for Engineers (C), Engineering Chemistry, Calculus & Linear Algebra, Fluid Mechanics, Material and Energy Balances (CHBE 241), Physics (Electromagnetism, Circuits, Statics)."}],
+    education: [{period: "Expected graduation 2029", title: "University of British Columbia", subtitle: "Bachelor of Applied Science · Environmental Engineering", description: "Relevant coursework: C, Engineering Chemistry, Calculus & Linear Algebra, Fluid Mechanics, Material and Energy Balances, Physics (Electromagnetism, Circuits, Statics)."}],
     experience: [{period: "June 2026 — August 2026", title: "National Copper and Copper Product Quality Inspection and Testing Center", subtitle: "Chemistry & Materials Testing Intern · Jiangxi, China", description: "• Elemental analysis: ran ICP-AES on copper alloys and recycled materials following GB/T 5121.27-2008, including acid digestion, calibration and multi-element quantification.\n• Electrogravimetric analysis: determined copper content by electrolytic deposition, electrode drying and gravimetric measurement to evaluate the purity of industrial samples.\n• Troubleshooting: solved excessive foaming during acid digestion of furnace-ash samples through controlled settling and selective supernatant sampling, so instrumental analysis could follow the prescribed procedure.\n• Quality control: performed LECO oxygen analysis, specimen preparation and duplicate testing to check material quality and measurement consistency."}],
     projects: [{title: "Vancouver PM2.5 Weekly Report", category: "GIS · AUTOMATION / 2026", description: "An automated pipeline that fetches hourly PM2.5 from every Metro Vancouver monitoring station each week, flags week-over-week changes of 20% or more, and publishes a GIS map report as a PDF.", url: "https://colinchenxx-ai.github.io/pm25/"}],
     contactNote: "Feel free to reach out on GitHub."
   },
   zh: {
     name: "陈昊哲",
-    headline: "UBC 环境工程专业学生，关注实验分析、数据与地图的交叉领域。",
-    about: "我是 UBC 环境工程专业的学生，不过课外的我是个很随和的人。我特别喜欢唱歌，走到哪儿都能唱上几句。\n我是个十足的猫奴：不管什么品种的猫，见到了都要停下来打个招呼。\n我还喜欢拍照和旅游。去新的地方、拍新的照片，是我最喜欢的度过空闲时间的方式。",
+    headline: "UBC 环境工程专业学生。",
+    about: "我是 UBC 环境工程专业的学生，我是个很随和的人。我特别喜欢唱歌，走到哪儿都能唱上几句。\n我是纯种的猫奴：不管什么品种的猫。\n我还喜欢拍照和旅游。去新的地方、拍新的照片，。",
     skills: ["ArcGIS", "MATLAB", "AutoCAD", "Excel（数据透视表、可视化）", "C 语言", "ICP-AES", "LECO 氧分析", "电解重量分析", "材料检测", "英语 / 普通话", "唱歌", "摄影", "旅游", "猫"],
-    education: [{period: "预计 2029 年毕业", title: "不列颠哥伦比亚大学（UBC）", subtitle: "应用科学学士 · 环境工程", description: "相关课程：工程编程导论（C 语言）、工程化学、微积分与线性代数、流体力学、物料与能量衡算（CHBE 241）、物理（电磁学、电路、静力学）。"}],
+    education: [{period: "预计 2029 年毕业", title: "不列颠哥伦比亚大学（UBC）", subtitle: "应用科学学士 · 环境工程", description: "相关课程：C 语言、工程化学、微积分与线性代数、流体力学、物料与能量衡算、物理（电磁学、电路、静力学）。"}],
     experience: [{period: "2026 年 6 月 — 2026 年 8 月", title: "国家铜及铜产品检验检测中心", subtitle: "化学与材料检测实习生 · 中国江西", description: "• 元素分析：按照 GB/T 5121.27-2008 标准，用 ICP-AES 检测铜合金和再生材料，包括酸消解、校准和多元素定量。\n• 电解重量分析：通过电解沉积、电极干燥和称重测定铜含量，评估工业样品的铜纯度。\n• 问题排查：针对炉灰样品酸消解时泡沫过多的问题，采用控制静置和选择性取上清液的方法，使后续仪器分析能按规定流程进行。\n• 质量控制：进行 LECO 氧分析、制样和平行样测试，评估铜材料质量和测量结果的一致性。"}],
     projects: [{title: "温哥华 PM2.5 周报", category: "GIS · 自动化 / 2026", description: "每周自动抓取 Metro Vancouver 全部监测站的逐小时 PM2.5 数据，标出环比变化 20% 以上的站点，并生成 GIS 地图 PDF 报告发布到网站。", url: "https://colinchenxx-ai.github.io/pm25/"}],
     contactNote: "欢迎通过 GitHub 与我交流。"
