@@ -199,6 +199,22 @@ d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';}})();</script>
   .stat small {{ font-family:var(--font-sans); }}
   .eyebrow, .stat > span, .meta {{ letter-spacing:.12em; }}
   :root:lang(zh) h1, :root:lang(zh) h2 {{ letter-spacing:0; font-weight:700; }}
+  /* button harmony (matches the homepage): amber glass main action, smoked glass on the sky */
+  .button, .home, .lang {{ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.25),0 1px 2px rgba(90,50,15,.14),0 6px 16px -10px rgba(90,50,15,.38); }}
+  .button::before, .home::before, .lang::before {{ background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 48%); }}
+  .button {{ background:linear-gradient(180deg,rgba(232,180,104,.78),rgba(205,142,62,.70)); color:#2a1d0a;
+             border:1px solid rgba(255,236,200,.75); }}
+  .button:hover {{ background:linear-gradient(180deg,rgba(238,190,118,.84),rgba(212,150,70,.76)); color:#2a1d0a; }}
+  .home, .lang {{ background:linear-gradient(180deg,rgba(20,32,80,.34),rgba(10,18,50,.28)); border:1px solid rgba(255,255,255,.34);
+                  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 18px -10px rgba(0,0,20,.5); }}
+  .lang button[aria-pressed=true] {{ color:#2a1d0a; background:linear-gradient(180deg,rgba(232,180,104,.85),rgba(205,142,62,.78));
+                                     box-shadow:inset 0 1px 0 rgba(255,255,255,.45); }}
+  /* softer glass edges (matches the homepage) */
+  .button, .home, .lang {{ box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 1px 2px rgba(90,50,15,.14),0 6px 16px -10px rgba(90,50,15,.38); }}
+  .button {{ border-color:rgba(255,236,200,.30); }}
+  .home, .lang {{ border-color:rgba(255,255,255,.20); box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px -10px rgba(0,0,20,.5); }}
+  .button::before, .home::before, .lang::before {{ background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 45%); }}
+  .lang button[aria-pressed=true] {{ box-shadow:inset 0 1px 0 rgba(255,255,255,.22); }}
 </style>
 </head>
 <body>

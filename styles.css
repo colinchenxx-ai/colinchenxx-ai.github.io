@@ -373,3 +373,66 @@ h3{font-family:var(--font-sans);font-weight:650;letter-spacing:0}
 :root:lang(zh) .opening h1>em{font-style:normal}
 :root:lang(zh) .eyebrow,:root:lang(zh) .topline,:root:lang(zh) .hero-note>span{letter-spacing:.08em}
 @media(max-width:560px){h2,.section-heading h2{font-size:26px}}
+
+/* ===========================================================================
+   Button harmony: real glass that takes its colour from the painting behind.
+   Amber (from the Argenteuil leaves) for the main action, clear glass for the
+   rest; thin light edges and small warm shadows instead of heavy black ones.
+   =========================================================================== */
+:root{
+  --amber-top:rgba(232,180,104,.78);--amber-bottom:rgba(205,142,62,.70);--amber-text:#2a1d0a;
+  --clear-top:rgba(255,255,255,.42);--clear-bottom:rgba(255,255,255,.24);
+  --edge:rgba(255,255,255,.62);--warm-shadow:0 1px 2px rgba(90,50,15,.14),0 6px 16px -10px rgba(90,50,15,.38)}
+.button,.text-link,.project a,.contact-links a,footer>a,.hero-note a,.language-switch{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 .5px rgba(255,255,255,.25),var(--warm-shadow);
+  backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
+.button::before,.text-link::before,.project a::before,.contact-links a::before,footer>a::before,.hero-note a::before,.language-switch::before{
+  background:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 48%)}
+.button:hover,.text-link:hover,.project a:hover,.contact-links a:hover,footer>a:hover,.hero-note a:hover{
+  transform:translateY(-1px);filter:brightness(1.04);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 .5px rgba(255,255,255,.3),0 1px 2px rgba(90,50,15,.16),0 10px 22px -12px rgba(90,50,15,.45)}
+/* main action: amber glass */
+.button,.project a{background:linear-gradient(180deg,var(--amber-top),var(--amber-bottom));color:var(--amber-text);
+  border:1px solid rgba(255,236,200,.75);font-weight:600}
+.button:hover,.project a:hover{color:var(--amber-text)}
+/* secondary: clear glass, the card colour shows through */
+.text-link,.contact-links a,footer>a,.hero-note a{background:linear-gradient(180deg,var(--clear-top),var(--clear-bottom));
+  color:var(--ink);border:1px solid var(--edge)}
+.text-link:hover,.contact-links a:hover,footer>a:hover,.hero-note a:hover{color:var(--ink)}
+/* language switch: clear capsule, amber active segment */
+.language-switch{background:linear-gradient(180deg,rgba(255,255,255,.50),rgba(255,255,255,.30));border:1px solid var(--edge)}
+.language-switch button{color:var(--ink)}
+.language-switch button[aria-pressed=true]{color:var(--amber-text);background:linear-gradient(180deg,var(--amber-top),var(--amber-bottom));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 3px rgba(90,50,15,.25)}
+/* icon tiles: same clear glass */
+.icon-tile{background:linear-gradient(180deg,var(--clear-top),var(--clear-bottom));border:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--warm-shadow)}
+.timeline-item:before,.dot{background:#d29a4e}
+/* opening: smoked glass that lets the Starry Night show through; no stray line */
+.scroll-cue{background:linear-gradient(180deg,rgba(20,32,80,.34),rgba(10,18,50,.28));border:1px solid rgba(255,255,255,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 6px 18px -10px rgba(0,0,20,.5);
+  backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);padding:10px 20px}
+.scroll-cue::before{background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 50%)}
+.scroll-cue .scroll-line{display:none}
+.scroll-cue>span:last-child{margin-left:2px}
+
+/* opening eyebrow: a little larger, still secondary to the name */
+.opening-copy>.eyebrow{font-size:15px;letter-spacing:.2em;font-weight:500;color:rgba(236,239,250,.82);margin-bottom:18px}
+:root:lang(zh) .opening-copy>.eyebrow{font-size:16px;letter-spacing:.24em}
+@media(max-width:560px){.opening-copy>.eyebrow{font-size:13px}:root:lang(zh) .opening-copy>.eyebrow{font-size:14px}}
+
+/* softer glass edges: thin, faint rims instead of bright white outlines */
+:root{--edge:rgba(255,255,255,.30)}
+.button,.text-link,.project a,.contact-links a,footer>a,.hero-note a,.language-switch,.icon-tile{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),var(--warm-shadow)}
+.button:hover,.text-link:hover,.project a:hover,.contact-links a:hover,footer>a:hover,.hero-note a:hover{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 1px 2px rgba(90,50,15,.16),0 10px 22px -12px rgba(90,50,15,.45)}
+.button,.project a{border-color:rgba(255,236,200,.30)}
+.text-link,.contact-links a,footer>a,.hero-note a,.language-switch,.icon-tile{border-color:var(--edge)}
+.button::before,.text-link::before,.project a::before,.contact-links a::before,footer>a::before,.hero-note a::before,.language-switch::before{
+  background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 45%)}
+.language-switch button[aria-pressed=true]{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 3px rgba(90,50,15,.25)}
+.scroll-cue{border-color:rgba(255,255,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 18px -10px rgba(0,0,20,.5)}
+.scroll-cue::before{background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 50%)}
+:root{--clear-top:rgba(255,255,255,.26);--clear-bottom:rgba(255,255,255,.12)}
+.language-switch{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.18))}

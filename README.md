@@ -17,7 +17,8 @@
 | 想改的内容 | 文件 | 位置 |
 |---|---|---|
 | 名字、一句话介绍、关于我、技能、教育、经历、项目、联系说明 | `content.js` | `en: { … }` 是英文版，`zh: { … }` 是中文版，两边要分别改 |
-| 开场文字（Colin’s magical place 等） | `site.js` | 第 6 行（英文）和第 7 行（中文）里的 `welcome`、`openingOne`、`openingTwo`、`openingThree`、`openingCaption` |
+| 开场大标题（你的名字） | `content.js` | 就是 `name`，英文版和中文版分别显示 |
+| 开场名字上方的小标题 | `site.js` | 第 6 行（英文）和第 7 行（中文）里的 `welcome` |
 | 按钮、栏目名、导航等界面文字 | `site.js` | 同上两行里的其他项，比如 `explore`、`about`、`backToTop` |
 | PM2.5 报告页的标题和说明 | `pm25report/site.py` | `PAGE = """` 后面的 HTML 文字。改完要去 Actions 页面点 **Run workflow** 重新生成一次，或者等下周一自动更新 |
 
