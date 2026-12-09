@@ -3,8 +3,8 @@
   const profile = window.PROFILE;
   if (!profile) return;
   const translations = {
-    en: {skip:'Skip to content', welcome:'HELLO, STARGAZER', openingOne:'Colin’s', openingTwo:'magical', openingThree:'place', openingCaption:'Engineering, songs, cats, and photos from wherever I wander.', scroll:'SCROLL TO EXPLORE', profile:'PROFILE', personalProfile:'PERSONAL PROFILE', about:'About Me', education:'Education', experience:'Experience', projects:'Projects', contact:'Contact', motto:'Learn · Build · Reflect', portfolio:'EXPERIENCE & SELECTED WORK', personalWebsite:'PERSONAL WEBSITE', hello:'HELLO, WELCOME.', greeting:'I’m', explore:'Explore my experience', getInTouch:'Get in touch', thisSpace:'ABOUT THIS SPACE', spaceNote:'A place for learning, work, and exploration.', backToTop:'Back to top', artCredit:'Paintings: Van Gogh, The Starry Night (1889); Monet, Autumn Effect at Argenteuil (1873). Public domain.', viewProject:'View project ↗', pageTitle:'Personal website', description:'Education, experience, and selected projects.', navigation:'Page navigation', skills:'Skills and interests', readMore:'Read more', opening:'Welcome'},
-    zh: {skip:'跳转到正文', welcome:'你好，追星者', openingOne:'Colin 的', openingTwo:'神秘', openingThree:'天地', openingCaption:'工程、猫咪，还有旅途中拍下的照片', scroll:'向下滚动，开始探索', profile:'个人主页', personalProfile:'个人简介', about:'关于我', education:'教育背景', experience:'工作经历', projects:'项目作品', contact:'联系我', motto:'学习 · 实践 · 记录', portfolio:'经历与作品', personalWebsite:'个人网站', hello:'你好，欢迎。', greeting:'我是', explore:'了解我的经历', getInTouch:'与我联系', thisSpace:'关于这个空间', spaceNote:'在这里，记录我的学习、工作与探索。', backToTop:'回到顶部', artCredit:'画作：梵高《星月夜》（1889）；莫奈《阿让特伊的秋色》（1873）。均为公共领域作品。', viewProject:'查看项目 ↗', pageTitle:'个人主页', description:'教育背景、工作经历与项目作品。', navigation:'页面导航', skills:'技能与兴趣', readMore:'向下阅读', opening:'欢迎'}
+    en: {skip:'Skip to content', welcome:'HELLO, STARGAZER', openingOne:'Colin’s', openingTwo:'magical', openingThree:'place', openingCaption:'Engineering, songs, cats, and photos from wherever I wander.', scroll:'SCROLL TO EXPLORE', profile:'PROFILE', personalProfile:'PERSONAL PROFILE', about:'About Me', education:'Education', experience:'Experience', projects:'Projects', contact:'Contact', motto:'Learn · Build · Reflect', portfolio:'EXPERIENCE & SELECTED WORK', personalWebsite:'PERSONAL WEBSITE', hello:'HELLO, WELCOME.', greeting:'I’m', explore:'Explore my experience', getInTouch:'Get in touch', thisSpace:'ABOUT THIS SPACE', spaceNote:'A place for learning, work, and exploration.', backToTop:'Back to top', artCredit:'Painting: Van Gogh, The Starry Night (1889). Public domain.', windowTitle:'Experience & Work', viewProject:'View project ↗', pageTitle:'Personal website', description:'Education, experience, and selected projects.', navigation:'Page navigation', skills:'Skills and interests', readMore:'Read more', opening:'Welcome'},
+    zh: {skip:'跳转到正文', welcome:'你好，追星者', openingOne:'Colin 的', openingTwo:'神秘', openingThree:'天地', openingCaption:'工程、猫咪，还有旅途中拍下的照片', scroll:'向下滚动，开始探索', profile:'个人主页', personalProfile:'个人简介', about:'关于我', education:'教育背景', experience:'工作经历', projects:'项目作品', contact:'联系我', motto:'学习 · 实践 · 记录', portfolio:'经历与作品', personalWebsite:'个人网站', hello:'你好，欢迎。', greeting:'我是', explore:'了解我的经历', getInTouch:'与我联系', thisSpace:'关于这个空间', spaceNote:'在这里，记录我的学习、工作与探索。', backToTop:'回到顶部', artCredit:'画作：梵高《星月夜》（1889），公共领域作品。', windowTitle:'经历与作品', viewProject:'查看项目 ↗', pageTitle:'个人主页', description:'教育背景、工作经历与项目作品。', navigation:'页面导航', skills:'技能与兴趣', readMore:'向下阅读', opening:'欢迎'}
   };
   const node = (tag, text, className) => {
     const el = document.createElement(tag);
@@ -35,7 +35,6 @@
     document.querySelector('nav').setAttribute('aria-label', t.navigation);
     document.querySelector('#skills').setAttribute('aria-label', t.skills);
     document.querySelector('#opening').setAttribute('aria-label', t.opening);
-    document.querySelector('.hero-note a').setAttribute('aria-label', t.readMore);
     document.querySelector('#skills').replaceChildren(...(p.skills || []).map(skill => node('span', skill)));
     const facts = document.querySelector('#about-facts');
     facts.replaceChildren(...(p.aboutFacts || []).map(f => {
@@ -110,21 +109,18 @@
         else a.removeAttribute('aria-current');
       }); });
     }, { rootMargin: '-10% 0px -55% 0px', threshold: 0 });
-    document.querySelectorAll('main > section').forEach(el => observer.observe(el));
+    document.querySelectorAll('main section[id]').forEach(el => observer.observe(el));
   }
-  // Native scrolling drives the intro. No wheel/touch interception or scroll lock.
+  // Top bar: transparent over the opening, frosted glass once the content starts.
   const opening = document.querySelector('#opening');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const bar = document.querySelector('#nav');
   let scheduled = false;
-  function updateOpening() {
+  function updateBar() {
     scheduled = false;
-    const distance = Math.max(1, opening.offsetHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, -opening.getBoundingClientRect().top / distance));
-    opening.style.setProperty('--intro-progress', reducedMotion.matches ? 0 : progress);
+    bar.classList.toggle('solid', opening.getBoundingClientRect().bottom <= bar.offsetHeight + 4);
   }
-  function scheduleOpening() { if (!scheduled) { scheduled = true; requestAnimationFrame(updateOpening); } }
-  addEventListener('scroll', scheduleOpening, {passive:true});
-  addEventListener('resize', scheduleOpening);
-  reducedMotion.addEventListener('change', scheduleOpening);
-  updateOpening();
+  function scheduleBar() { if (!scheduled) { scheduled = true; requestAnimationFrame(updateBar); } }
+  addEventListener('scroll', scheduleBar, {passive:true});
+  addEventListener('resize', scheduleBar);
+  updateBar();
 })();
