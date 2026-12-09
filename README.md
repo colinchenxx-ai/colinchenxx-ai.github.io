@@ -20,7 +20,7 @@
 | 开场大标题（你的名字） | `content.js` | 就是 `name`，英文版和中文版分别显示 |
 | 开场名字上方的小标题 | `site.js` | 第 6 行（英文）和第 7 行（中文）里的 `welcome` |
 | 按钮、栏目名、导航等界面文字 | `site.js` | 同上两行里的其他项，比如 `explore`、`about`、`backToTop` |
-| PM2.5 报告页的标题和说明 | `pm25report/site.py` | `PAGE = """` 后面的 HTML 文字。改完要去 Actions 页面点 **Run workflow** 重新生成一次，或者等下周一自动更新 |
+| PM2.5 报告页的标题和说明 | `pm25report/template.html` | 普通的 HTML 文件，直接改里面的文字（`class="en"` 是英文，`class="zh"` 是中文）。改完要去 Actions 页面点 **Run workflow** 重新生成一次，或者等下周一自动更新 |
 
 ### `content.js` 的写法
 

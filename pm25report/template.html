@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1d4a">
+<meta name="description" content="Weekly PM2.5 report for Metro Vancouver monitoring stations, updated automatically.">
+<title>PM2.5 Weekly Report · Colin</title>
+<link rel="preload" href="../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* language is shared with the homepage through localStorage "profile-language" */
+(function(){var d=document.documentElement,l='en';
+try{if(localStorage.getItem('profile-language')==='zh')l='zh';}catch(e){}
+d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';})();</script>
+<style>
+  @font-face { font-family:"Source Serif 4"; font-style:normal; font-weight:400 700; font-display:swap;
+               src:url(../fonts/source-serif-4.woff2) format("woff2");
+               unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:"Source Sans 3"; font-style:normal; font-weight:400 700; font-display:swap;
+               src:url(../fonts/source-sans-3.woff2) format("woff2");
+               unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  :root {
+    --font-cjk:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC";
+    --font-sans:"Source Sans 3",-apple-system,"Segoe UI",Roboto,var(--font-cjk),sans-serif;
+    --font-serif:"Source Serif 4",Georgia,var(--font-cjk),serif;
+    --ink:#162039; --muted:#4f5a72; --line:rgba(22,32,57,.10);
+    --sheet:rgba(246,248,252,.64); --sheet-alt:rgba(236,240,246,.60);
+    --glass:rgba(255,255,255,.56); --glass-edge:rgba(255,255,255,.55);
+    --yellow-top:#f7d775; --yellow-bottom:#ecbd45; --yellow-ink:#2a2208;
+    --up:#a3461f; --up-bg:rgba(196,84,40,.12); --down:#2f6690; --down-bg:rgba(47,102,144,.12);
+    --shadow:0 1px 2px rgba(15,25,60,.08),0 10px 28px -18px rgba(15,25,60,.45); }
+  /* bilingual text: every phrase exists as .en and .zh, one is hidden */
+  :root:not([data-lang=zh]) .zh, :root[data-lang=zh] .en { display:none !important; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:72px; }
+  body { margin:0; color:var(--ink); background:#0f1d4a; font-family:var(--font-sans); font-size:17px;
+         line-height:1.7; -webkit-font-smoothing:antialiased; }
+  :root:lang(zh) body { line-height:1.8; }
+  /* one painting behind the whole page: Van Gogh, The Starry Night */
+  body::before { content:""; position:fixed; inset:0; z-index:-1;
+                 background:url(../images/art/starry-night.webp) 58% 40%/cover no-repeat; }
+  a { color:inherit; text-decoration:none; }
+  a:focus-visible, button:focus-visible { outline:3px solid #ecbd45; outline-offset:3px; }
+
+  /* top bar */
+  .nav { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:18px; padding:10px 28px;
+         background:rgba(255,255,255,.62); border-bottom:1px solid rgba(255,255,255,.45);
+         backdrop-filter:blur(20px) saturate(1.6); -webkit-backdrop-filter:blur(20px) saturate(1.6); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.04em; }
+  .brand i { width:8px; height:8px; border-radius:2px; background:var(--yellow-bottom); }
+  .links { display:flex; gap:22px; margin-left:auto; font-size:15px; }
+  .links a { color:#2c3756; padding:6px 0; position:relative; }
+  .links a:hover { color:var(--ink); }
+  .links a:hover::after { content:""; position:absolute; left:20%; right:20%; bottom:0; height:3px; border-radius:3px;
+                          background:var(--yellow-bottom); }
+  .lang { display:flex; gap:2px; padding:3px; border-radius:999px; background:rgba(255,255,255,.55);
+          border:1px solid rgba(255,255,255,.6); box-shadow:inset 0 1px 0 rgba(255,255,255,.4); }
+  .lang button { font:600 13px var(--font-sans); border:0; background:transparent; color:#3b4660; cursor:pointer;
+                 padding:5px 12px; border-radius:999px; }
+  .lang button[aria-pressed=true] { color:var(--yellow-ink);
+                                    background:linear-gradient(180deg,var(--yellow-top),var(--yellow-bottom));
+                                    box-shadow:0 1px 3px rgba(120,80,0,.3); }
+
+  /* hero: the painting itself */
+  .hero { min-height:68vh; display:grid; place-items:center; text-align:center; padding:64px 24px 88px; color:#fbf8ee;
+          background:linear-gradient(180deg,rgba(8,14,40,.30),rgba(8,14,40,.42)); }
+  .hero .eyebrow { font-size:13px; letter-spacing:.22em; font-weight:600; color:rgba(236,239,250,.85); margin:0 0 14px; }
+  h1 { font-family:var(--font-serif); font-weight:600; font-size:clamp(40px,6vw,76px); line-height:1.08;
+       letter-spacing:-.02em; margin:0 0 18px; text-shadow:0 2px 24px rgba(0,0,0,.45); }
+  :root:lang(zh) h1 { letter-spacing:0; font-weight:700; }
+  .lede { max-width:640px; margin:0 auto; font-size:18px; color:rgba(240,242,250,.92); text-shadow:0 1px 10px rgba(0,0,0,.5); }
+  .meta { margin:18px 0 0; font-size:13px; letter-spacing:.12em; color:rgba(230,234,248,.85); }
+  .meta b { color:#fff; font-weight:600; }
+  .down { margin:30px auto 0; width:48px; height:48px; border-radius:50%; display:grid; place-items:center;
+          color:var(--yellow-ink); font-size:20px; background:linear-gradient(180deg,var(--yellow-top),var(--yellow-bottom));
+          box-shadow:0 6px 18px -6px rgba(0,0,0,.6); }
+
+  /* sheets: full-width frosted panels that slide over the painting */
+  .sheet { position:relative; background:var(--sheet); border-radius:28px 28px 0 0; margin-top:-28px;
+           padding:46px max(24px, calc((100% - 1080px) / 2)) 64px;
+           backdrop-filter:blur(34px) saturate(1.4); -webkit-backdrop-filter:blur(34px) saturate(1.4);
+           border-top:1px solid rgba(255,255,255,.6); }
+  .sheet::before { content:""; position:absolute; top:12px; left:50%; width:44px; height:5px; margin-left:-22px;
+                   border-radius:5px; background:rgba(22,32,57,.18); }
+  .sheet--alt { background:var(--sheet-alt); }
+  .sec-head { margin:0 0 26px; }
+  .sec-head::before { content:""; display:block; width:36px; height:4px; border-radius:4px; background:var(--yellow-bottom);
+                      margin-bottom:16px; }
+  h2 { font-family:var(--font-serif); font-weight:600; font-size:clamp(28px,3.4vw,40px); line-height:1.15; margin:0; }
+  :root:lang(zh) h2 { font-weight:700; }
+  .sub { margin:8px 0 0; color:var(--muted); font-size:16px; }
+  .block + .block { margin-top:56px; }
+
+  /* cards */
+  .card { background:var(--glass); border:1px solid var(--glass-edge); border-radius:22px; box-shadow:var(--shadow);
+          backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); }
+  .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .stat { padding:20px 22px; }
+  .stat .label { font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  :root:lang(zh) .stat .label { letter-spacing:.04em; }
+  .stat b { display:block; font:600 40px/1.15 var(--font-serif); margin-top:8px; }
+  .stat small { font:15px var(--font-sans); color:var(--muted); margin-left:4px; }
+  .alerts-card { margin-top:18px; padding:6px 24px; }
+  .alerts { list-style:none; margin:0; padding:0; }
+  .alerts li { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:15px 0; }
+  .alerts li + li { border-top:1px solid var(--line); }
+  .alerts .name { font-weight:600; flex:1 1 220px; }
+  .alerts .chg { font-weight:700; font-size:15px; padding:3px 12px; border-radius:999px; }
+  .alerts .up .chg { color:var(--up); background:var(--up-bg); }
+  .alerts .dn .chg { color:var(--down); background:var(--down-bg); }
+  .alerts .vals { color:var(--muted); font-size:15px; min-width:130px; text-align:right; }
+  .calm { margin:0; padding:16px 0; color:var(--muted); }
+
+  /* window between sheets: the painting shows through */
+  .window { height:40vh; min-height:220px; display:grid; place-items:center; padding:0 24px; }
+  .window-title { padding:16px 34px; border-radius:22px; color:#fff; font:600 clamp(26px,4vw,44px)/1.1 var(--font-serif);
+                  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+                  backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
+                  text-shadow:0 2px 14px rgba(0,0,0,.35); box-shadow:0 12px 32px -16px rgba(0,0,0,.6); }
+
+  figure { margin:0; padding:12px; }
+  figure img { display:block; width:100%; height:auto; border-radius:14px; background:#fff; }
+  figcaption { font-size:14px; color:var(--muted); margin:12px 6px 4px; }
+  .actions { margin-top:18px; }
+  .pill { display:inline-flex; align-items:center; gap:10px; padding:11px 22px; border-radius:999px; font-weight:600;
+          font-size:15px; color:var(--yellow-ink); background:linear-gradient(180deg,var(--yellow-top),var(--yellow-bottom));
+          box-shadow:0 1px 2px rgba(120,80,0,.25),0 8px 18px -12px rgba(120,80,0,.6); transition:transform .15s ease, filter .15s ease; }
+  .pill:hover { transform:translateY(-1px); filter:brightness(1.04); }
+  .pill:active { transform:scale(.97); }
+  .pill.small { padding:6px 14px; font-size:13.5px; }
+
+  .archive { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+  .archive a { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; font-weight:600; }
+  .archive a span { font-size:13.5px; font-weight:600; padding:5px 12px; border-radius:999px; color:var(--yellow-ink);
+                    background:linear-gradient(180deg,var(--yellow-top),var(--yellow-bottom)); }
+  .archive a:hover { transform:translateY(-1px); }
+
+  .notes { padding:8px 26px; }
+  .notes p { margin:16px 0; color:#2f3a55; }
+  .notes b { color:var(--ink); }
+  footer { margin-top:48px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:14px; color:var(--muted); }
+  footer a { border-bottom:1px solid var(--line); }
+
+  @media (max-width:860px) {
+    .links { display:none; }
+    .lang { margin-left:auto; }
+    .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .nav { padding:10px 16px; }
+  }
+  @media (max-width:520px) {
+    .hero { min-height:60vh; padding:48px 18px 80px; }
+    .sheet { padding:40px 16px 56px; border-radius:22px 22px 0 0; }
+    .stat { padding:16px; } .stat b { font-size:30px; }
+    .alerts .vals { text-align:left; min-width:0; }
+    .window { height:30vh; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .pill { transition:none; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../"><i aria-hidden="true"></i><span class="en">Colin</span><span class="zh">陈昊哲</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#overview"><span class="en">This week</span><span class="zh">本周</span></a>
+    <a href="#map"><span class="en">Map</span><span class="zh">地图</span></a>
+    <a href="#archive"><span class="en">Archive</span><span class="zh">往期</span></a>
+    <a href="#method"><span class="en">Method</span><span class="zh">说明</span></a>
+    <a href="../#projects"><span class="en">Home</span><span class="zh">主页</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / 语言">
+    <button type="button" data-set-lang="zh" lang="zh-CN" aria-pressed="false">中</button><button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div>
+    <p class="eyebrow"><span class="en">PROJECT · GIS · AUTOMATION</span><span class="zh">项目 · GIS · 自动化</span></p>
+    <h1><span class="en">Vancouver PM2.5<br>Weekly Report</span><span class="zh">温哥华 PM2.5 周报</span></h1>
+    <p class="lede"><span class="en">Hourly PM2.5 from every Metro Vancouver and Lower Fraser Valley monitoring station,
+    summarised each week and mapped. Stations whose 7-day mean shifts sharply from the week before are flagged.</span><span class="zh">汇总 Metro Vancouver 和菲沙河谷下游所有监测站的逐小时 PM2.5 数据，每周生成一份地图报告，并标出 7 天均值较上周变化明显的站点。</span></p>
+    <p class="meta"><b><span class="en">@@period@@</span><span class="zh">@@period_zh@@</span></b> &nbsp;·&nbsp; <span class="en">UPDATED EVERY MONDAY</span><span class="zh">每周一更新</span></p>
+    <a class="down" href="#overview" aria-label="Scroll to this week">↓</a>
+  </div>
+</section>
+
+<section class="sheet" id="overview">
+  <div class="block">
+    <div class="sec-head"><h2><span class="en">This week</span><span class="zh">本周概览</span></h2>
+      <p class="sub"><span class="en">7-day means across the network, compared with the previous week.</span><span class="zh">全网 7 天均值，并与上周对比。</span></p></div>
+    <div class="stats">
+      <div class="card stat"><span class="label"><span class="en">Network 7-day mean</span><span class="zh">全网 7 天均值</span></span><b>@@net@@<small>µg/m³</small></b></div>
+      <div class="card stat"><span class="label"><span class="en">Previous week</span><span class="zh">上周均值</span></span><b>@@prev@@<small>µg/m³</small></b></div>
+      <div class="card stat"><span class="label"><span class="en">Significant changes</span><span class="zh">显著变化站点</span></span><b>@@n_anom@@</b></div>
+      <div class="card stat"><span class="label"><span class="en">Days over @@obj@@ µg/m³</span><span class="zh">超过 @@obj@@ µg/m³ 的天数</span></span><b>@@n_exc@@</b></div>
+    </div>
+    <div class="card alerts-card">@@alerts@@</div>
+  </div>
+</section>
+
+<section class="window" aria-hidden="true">
+  <div class="window-title"><span class="en">Map &amp; Archive</span><span class="zh">地图与往期</span></div>
+</section>
+
+<section class="sheet sheet--alt" id="map">
+  <div class="block">
+    <div class="sec-head"><h2><span class="en">Station map</span><span class="zh">站点地图</span></h2>
+      <p class="sub"><span class="en">Colour shows the 7-day mean; triangles mark significant increases (▲) or decreases (▼).</span><span class="zh">颜色表示 7 天均值，三角形表示显著上升（▲）或下降（▼）。地图和 PDF 报告为英文。</span></p></div>
+    <div class="card"><figure>
+      <a href="latest.png" target="_blank" rel="noopener"><img src="latest.png" alt="Map of 7-day mean PM2.5 at each monitoring station, with week-over-week change"></a>
+      <figcaption><span class="en">Click the map to open it full size.</span><span class="zh">点击地图可查看大图。</span></figcaption>
+    </figure></div>
+    <div class="actions"><a class="pill" href="@@pdf@@"><span class="en">Download full PDF report</span><span class="zh">下载完整 PDF 报告</span> ›</a></div>
+  </div>
+
+  <div class="block" id="archive">
+    <div class="sec-head"><h2><span class="en">Past reports</span><span class="zh">往期报告</span></h2>
+      <p class="sub"><span class="en">Every weekly report is kept here.</span><span class="zh">每一期周报都保存在这里。</span></p></div>
+    <ul class="archive">@@archive@@</ul>
+  </div>
+
+  <div class="block" id="method">
+    <div class="sec-head"><h2><span class="en">About the data</span><span class="zh">数据说明</span></h2></div>
+    <div class="card notes">
+      <p class="en"><b>Anomaly rule.</b> The 7-day mean changes by at least @@pct@@ and at least @@absd@@ µg/m³
+      from the previous 7 days, with ≥@@comp@@ valid hours in both weeks.</p>
+      <p class="zh"><b>异常规则。</b>7 天均值与前 7 天相比，变化至少 @@pct@@，且至少 @@absd@@ µg/m³；两周的有效小时数都需达到 @@comp@@ 以上。</p>
+      <p class="en"><b>Data.</b> BC Ministry of Environment &amp; Climate Change Strategy / Metro Vancouver,
+      unverified real-time hourly data. Basemap: Esri, HERE, Garmin, © OpenStreetMap contributors.
+      Background: Van Gogh, The Starry Night (1889), public domain.</p>
+      <p class="zh"><b>数据来源。</b>BC 省环境与气候变化战略部 / Metro Vancouver 发布的未经校验的实时逐小时数据。底图：Esri、HERE、Garmin、© OpenStreetMap 贡献者。背景画作：梵高《星月夜》（1889），公共领域作品。</p>
+    </div>
+  </div>
+
+  <footer><span><span class="en">Colin · PM2.5 Weekly Report</span><span class="zh">陈昊哲 · PM2.5 周报</span></span><a href="../"><span class="en">Back to homepage</span><span class="zh">返回主页</span> ↑</a></footer>
+</section>
+
+<script>
+/* Language switch: same setting as the homepage, remembered in this browser. */
+(function () {
+  var titles = {en: 'PM2.5 Weekly Report · Colin', zh: 'PM2.5 周报 · 陈昊哲'};
+  function apply(l) {
+    var d = document.documentElement;
+    d.setAttribute('data-lang', l); d.lang = l === 'zh' ? 'zh-CN' : 'en'; document.title = titles[l];
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l)); });
+  }
+  apply(document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en');
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-set-lang'); apply(l);
+      try { localStorage.setItem('profile-language', l); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
