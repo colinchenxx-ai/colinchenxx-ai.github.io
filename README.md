@@ -2,7 +2,7 @@
 
 网址：https://colinchenxx-ai.github.io/
 
-中英双语个人主页，默认显示英文，右上角可以切换中文。开场是星空页面，开场以下的内容按访客的当地时间切换配色：白天（7:00–18:59）米白，晚上深蓝。
+中英双语个人主页，默认显示英文，右上角可以切换中文。开场背景是梵高《星月夜》，下面的内容是一张张毛玻璃卡片，背景是莫奈《阿让特伊的秋色》。两幅画都是公共领域作品，放在 `images/art` 文件夹。
 
 ## 怎么修改文字（在 GitHub 网页上操作）
 
@@ -33,8 +33,9 @@
 
 ## 其他设置
 
-- **白天和晚上的切换时间**：在 `index.html` 开头那行 `h>=7&&h<19` 里，7 和 19 分别是白天开始和结束的小时。PM2.5 报告页在 `pm25report/site.py` 里也有同样的一行。
-- **颜色**：在 `styles.css` 最后的 “Day / night theme” 部分。`:root[data-theme=day]` 是白天的颜色，`:root[data-theme=night]` 是晚上的颜色。
+- **背景画**：换成别的图片时，把新图片放进 `images/art`，再把 `styles.css` 里的 `images/art/argenteuil.webp`（内容背景）或 `images/art/starry-night.webp`（开场）改成新文件名。页脚的画作署名在 `site.js` 的 `artCredit`。
+- **毛玻璃卡片和按钮的样式**：在 `styles.css` 最后的 “Glass cards (v2)” 部分。卡片的透明度是 `--card-glass` 里的两个数字（0.66 和 0.44），数字越大越不透明。
+- **字体**：英文标题用 Source Serif 4，正文用 Source Sans 3，两套字体都放在 `fonts` 文件夹里，由网站自己提供（开源的 SIL OFL 字体，许可证文件也在同一个文件夹）。中文使用访客设备自带的黑体：苹果设备是苹方，Windows 是微软雅黑。字体设置在 `styles.css` 最后的 “Typography” 部分。
 
 ## PM2.5 周报
 

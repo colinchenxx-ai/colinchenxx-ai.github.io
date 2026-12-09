@@ -22,10 +22,11 @@ PAGE = """<!doctype html>
 <meta name="theme-color" content="#05060d">
 <meta name="description" content="Weekly PM2.5 report for Metro Vancouver monitoring stations, updated automatically.">
 <title>PM2.5 Weekly Report · Colin</title>
-<script>/* theme: day = 07:00-18:59 local time (same rule as the homepage).
+<link rel="preload" href="../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* theme: always the day colours (same as the homepage).
    language: shared with the homepage through localStorage "profile-language". */
-(function(){{var d=document.documentElement,h=new Date().getHours(),l='en';
-d.setAttribute('data-theme',h>=7&&h<19?'day':'night');
+(function(){{var d=document.documentElement,l='en';
+d.setAttribute('data-theme','day');
 try{{if(localStorage.getItem('profile-language')==='zh')l='zh';}}catch(e){{}}
 d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';}})();</script>
 <style>
@@ -49,8 +50,8 @@ d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';}})();</script>
 
   /* starry header: always night, like the homepage opening */
   .sky {{ position:relative; overflow:hidden; color:#f3f0e6;
-         background:radial-gradient(ellipse 80% 70% at 80% 20%,#141a33 0,transparent 70%),
-                    radial-gradient(ellipse 60% 60% at 5% 100%,#0f1a1c 0,transparent 70%),#05060d; }}
+         background:linear-gradient(90deg,rgba(6,10,30,.82) 0%,rgba(6,10,30,.55) 45%,rgba(6,10,30,.18) 82%),
+                    url(../images/art/starry-night.webp) 60% 35%/cover no-repeat,#0b1430; }}
   .sky canvas {{ position:absolute; inset:0; width:100%; height:100%; display:block; }}
   .sky-inner {{ position:relative; max-width:1080px; margin:0 auto; padding:22px 24px 56px; }}
   .topbar {{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }}
@@ -128,11 +129,80 @@ d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';}})();</script>
     .stat {{ padding:14px 16px; }} .stat b {{ font-size:28px; }}
     .sky .eyebrow {{ margin-top:40px; }} .home {{ font-size:14px; }}
   }}
+  /* page background: Monet, Autumn Effect at Argenteuil, behind a frosted panel */
+  body::before {{ content:""; position:fixed; inset:0; z-index:-1;
+                  background:url(../images/art/argenteuil.webp) center/cover no-repeat; }}
+  main {{ margin:28px auto 32px; padding:4px 44px 0; max-width:1100px; border-radius:28px;
+          background:rgba(249,247,240,.86); border:1px solid rgba(255,255,255,.70);
+          backdrop-filter:blur(22px) saturate(1.25); -webkit-backdrop-filter:blur(22px) saturate(1.25);
+          box-shadow:0 30px 80px -40px rgba(0,0,0,.55); }}
+  .stat, .archive li {{ background:transparent; }}
+  .stat {{ background:rgba(238,237,230,.72); border-radius:16px; }}
+  /* liquid glass: fairly opaque pills with a top highlight */
+  .button, .home, .lang {{ position:relative; isolation:isolate; overflow:hidden; border-radius:999px;
+          backdrop-filter:blur(14px) saturate(1.8); -webkit-backdrop-filter:blur(14px) saturate(1.8);
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.08),0 10px 28px -14px rgba(0,0,0,.55);
+          transition:transform .18s ease, filter .18s ease; }}
+  .button::before, .home::before, .lang::before {{ content:""; position:absolute; inset:1px; border-radius:inherit;
+          z-index:-1; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,0) 52%); }}
+  .button {{ background:linear-gradient(180deg,rgba(255,232,160,.92),rgba(240,204,120,.80)); color:#2a2410;
+             border:1px solid rgba(255,255,255,.85); padding:13px 24px; gap:22px; }}
+  .button:hover {{ color:#2a2410; background:linear-gradient(180deg,rgba(255,236,172,.96),rgba(244,210,130,.86)); }}
+  .button:hover, .home:hover {{ transform:translateY(-1px); filter:brightness(1.05); }}
+  .button:active, .home:active {{ transform:scale(.97); }}
+  .home, .lang {{ background:linear-gradient(180deg,rgba(72,82,138,.62),rgba(24,30,64,.52));
+                  border:1px solid rgba(255,255,255,.30); color:#f4f2ea; }}
+  .home {{ padding:8px 16px; }}
+  .sky .home:hover {{ color:#f6d860; }}
+  .lang {{ padding:3px; }}
+  .lang button {{ border-radius:999px; color:#e9ebf5; opacity:.8; }}
+  .lang button[aria-pressed=true] {{ opacity:1; background:rgba(255,255,255,.20); box-shadow:inset 0 1px 0 rgba(255,255,255,.45); }}
+  .lang > span {{ display:none; }}
+  h1 em {{ color:#f6d860; }}
+  @media (max-width:820px) {{ main {{ margin:14px; padding:4px 22px 0; border-radius:22px; }} }}
+  @media (max-width:420px) {{ main {{ margin:10px; padding:2px 16px 0; border-radius:18px; }} }}
+  @media (prefers-reduced-motion:reduce) {{ .button, .home {{ transition:none; }} }}
+  /* glass cards (matches the homepage): transparent main, each block its own card */
+  main {{ background:none; border:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+          padding:0 24px; margin:24px auto 32px; }}
+  .stat, .section, footer {{ background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.44));
+          border:1px solid rgba(255,255,255,.72); box-shadow:0 22px 50px -30px rgba(40,30,20,.55),inset 0 1px 0 rgba(255,255,255,.85);
+          backdrop-filter:blur(24px) saturate(1.6); -webkit-backdrop-filter:blur(24px) saturate(1.6); }}
+  .stats {{ margin:0; }}
+  .stat {{ border-radius:22px; }}
+  .section {{ display:block; border-radius:28px; padding:32px 36px; margin:22px 0 0; border-top:1px solid rgba(255,255,255,.72); }}
+  .section + .section {{ margin-top:22px; }}
+  .section-heading {{ margin-bottom:22px; }}
+  footer {{ border-radius:22px; padding:14px 22px; margin-top:22px; border-top:1px solid rgba(255,255,255,.72); }}
+  figure img {{ border-radius:16px; }}
+  .alerts li, .archive li {{ border-bottom-color:rgba(28,34,56,.10); }}
+  :root {{ --muted:#4f5568; --body:#3d4356; }}
+  .button {{ background:linear-gradient(180deg,#ffdc66,#f6c332); color:#1c2238; font-weight:600; }}
+  .button:hover {{ background:linear-gradient(180deg,#ffe27e,#f8ca44); color:#1c2238; }}
+  .lang {{ background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.16)); }}
+  .lang button[aria-pressed=true] {{ color:#1c2238; background:linear-gradient(180deg,#ffdc66,#f6c332); }}
+  @media (max-width:820px) {{ main {{ margin:14px auto; padding:0 12px; }} .section {{ padding:24px 20px; border-radius:22px; }} }}
+  /* typography: same self-hosted Source Serif 4 / Source Sans 3 as the homepage */
+  @font-face {{ font-family:"Source Serif 4"; font-style:normal; font-weight:400 700; font-display:swap;
+                 src:url(../fonts/source-serif-4.woff2) format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }}
+  @font-face {{ font-family:"Source Sans 3"; font-style:normal; font-weight:400 700; font-display:swap;
+                 src:url(../fonts/source-sans-3.woff2) format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }}
+  :root {{ --font-cjk:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC";
+            --font-sans:"Source Sans 3",-apple-system,"Segoe UI",Roboto,var(--font-cjk),sans-serif;
+            --font-serif:"Source Serif 4",Georgia,var(--font-cjk),serif; }}
+  body, button {{ font-family:var(--font-sans); }}
+  body {{ font-size:17px; line-height:1.7; }}
+  :root:lang(zh) body {{ line-height:1.8; }}
+  h1, h2, .stat b, .alerts .chg {{ font-family:var(--font-serif); }}
+  h1 {{ font-weight:500; letter-spacing:-.02em; }}
+  h2 {{ font-weight:600; font-size:30px; }}
+  .stat small {{ font-family:var(--font-sans); }}
+  .eyebrow, .stat > span, .meta {{ letter-spacing:.12em; }}
+  :root:lang(zh) h1, :root:lang(zh) h2 {{ letter-spacing:0; font-weight:700; }}
 </style>
 </head>
 <body>
 <header class="sky">
-  <canvas aria-hidden="true"></canvas>
   <div class="sky-inner">
     <div class="topbar">
       <a class="wordmark" href="../">C<span class="dot">.</span><span class="en">PROJECTS</span><span class="zh">项目</span></a>
@@ -209,50 +279,6 @@ d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';}})();</script>
       try {{ localStorage.setItem('profile-language', l); }} catch (e) {{}}
     }});
   }});
-}})();
-/* Twinkling stars in the header (static under reduced motion, paused off screen). */
-(function () {{
-  var canvas = document.querySelector('.sky canvas');
-  if (!canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tints = ['#ffffff', '#ffffff', '#dfe8ff', '#fff1d6'], stars = [], w = 0, h = 0, run = false, raf = 0;
-  function seed() {{
-    var dpr = Math.min(2, devicePixelRatio || 1), b = canvas.getBoundingClientRect();
-    w = b.width; h = b.height; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = [];
-    for (var i = 0, n = Math.min(400, Math.round(w * h / 2300)); i < n; i++) {{
-      var bright = Math.random() < 0.07;
-      stars.push({{x: Math.random() * w, y: Math.random() * h, r: bright ? 1.2 + Math.random() : 0.3 + Math.random() * 0.9,
-                  a: bright ? 0.9 : 0.25 + Math.random() * 0.6, s: 0.4 + Math.random() * 1.6,
-                  p: Math.random() * 6.283, c: tints[Math.floor(Math.random() * tints.length)], bright: bright}});
-    }}
-  }}
-  function draw(t) {{
-    ctx.clearRect(0, 0, w, h);
-    stars.forEach(function (s) {{
-      var tw = still ? 1 : 0.6 + 0.4 * Math.sin(t / 1000 * s.s + s.p);
-      ctx.globalAlpha = s.a * tw; ctx.fillStyle = s.c;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
-      if (s.bright) {{
-        var g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
-        g.addColorStop(0, 'rgba(225,232,255,0.35)'); g.addColorStop(1, 'rgba(225,232,255,0)');
-        ctx.globalAlpha = tw; ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 5, 0, 6.283); ctx.fill();
-      }}
-    }});
-    ctx.globalAlpha = 1;
-  }}
-  function frame(t) {{ draw(t); raf = run ? requestAnimationFrame(frame) : 0; }}
-  function set(on) {{ on = on && !still && !document.hidden;
-    if (on && !run) {{ run = true; raf = requestAnimationFrame(frame); }}
-    else if (!on) {{ run = false; cancelAnimationFrame(raf); draw(performance.now()); }} }}
-  seed(); draw(0);
-  var visible = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {{ visible = e[0].isIntersecting; set(visible); }}).observe(canvas);
-  document.addEventListener('visibilitychange', function () {{ set(visible); }});
-  addEventListener('resize', function () {{ seed(); draw(performance.now()); }});
-  set(true);
 }})();
 </script>
 </body>
