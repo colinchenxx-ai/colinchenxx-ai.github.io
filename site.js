@@ -3,8 +3,8 @@
   const profile = window.PROFILE;
   if (!profile) return;
   const translations = {
-    en: {skip:'Skip to content', welcome:'HELLO, STARGAZER', openingOne:'Colin’s', openingTwo:'magical', openingThree:'place', openingCaption:'Engineering, songs, cats, and photos from wherever I wander.', scroll:'SCROLL TO EXPLORE', profile:'PROFILE', personalProfile:'PERSONAL PROFILE', about:'About Me', education:'Education', experience:'Experience', projects:'Projects', contact:'Contact', motto:'Learn · Build · Reflect', portfolio:'EXPERIENCE & SELECTED WORK', personalWebsite:'PERSONAL WEBSITE', hello:'HELLO, WELCOME.', greeting:'I’m', explore:'Explore my experience', getInTouch:'Get in touch', thisSpace:'ABOUT THIS SPACE', spaceNote:'A place for learning, work, and exploration.', backToTop:'Back to top', artCredit:'Painting: Van Gogh, The Starry Night (1889). Public domain.', windowTitle:'Experience & Work', viewProject:'View project ↗', pageTitle:'Personal website', description:'Education, experience, and selected projects.', navigation:'Page navigation', skills:'Skills and interests', readMore:'Read more', opening:'Welcome'},
-    zh: {skip:'跳转到正文', welcome:'你好，追星者', openingOne:'Colin 的', openingTwo:'神秘', openingThree:'天地', openingCaption:'工程、猫咪，还有旅途中拍下的照片', scroll:'向下滚动，开始探索', profile:'个人主页', personalProfile:'个人简介', about:'关于我', education:'教育背景', experience:'工作经历', projects:'项目作品', contact:'联系我', motto:'学习 · 实践 · 记录', portfolio:'经历与作品', personalWebsite:'个人网站', hello:'你好，欢迎。', greeting:'我是', explore:'了解我的经历', getInTouch:'与我联系', thisSpace:'关于这个空间', spaceNote:'在这里，记录我的学习、工作与探索。', backToTop:'回到顶部', artCredit:'画作：梵高《星月夜》（1889），公共领域作品。', windowTitle:'经历与作品', viewProject:'查看项目 ↗', pageTitle:'个人主页', description:'教育背景、工作经历与项目作品。', navigation:'页面导航', skills:'技能与兴趣', readMore:'向下阅读', opening:'欢迎'}
+    en: {skip:'Skip to content', welcome:'HELLO, STARGAZER', openingOne:'Colin’s', openingTwo:'magical', openingThree:'place', openingCaption:'Engineering, songs, cats, and photos from wherever I wander.', scroll:'SCROLL TO EXPLORE', profile:'PROFILE', personalProfile:'PERSONAL PROFILE', about:'About Me', education:'Education', experience:'Experience', projects:'Projects', contact:'Contact', motto:'Learn · Build · Reflect', portfolio:'EXPERIENCE & SELECTED WORK', personalWebsite:'PERSONAL WEBSITE', hello:'HELLO, WELCOME.', greeting:'I’m', explore:'Explore my experience', getInTouch:'Get in touch', thisSpace:'ABOUT THIS SPACE', spaceNote:'A place for learning, work, and exploration.', backToTop:'Back to top', artCredit:'Painting: Van Gogh, The Starry Night (1889). Public domain.', windowTitle:'Experience & Work', viewProject:'View project ↗', viewDetails:'View details ›', pageTitle:'Personal website', description:'Education, experience, and selected projects.', navigation:'Page navigation', skills:'Skills and interests', readMore:'Read more', opening:'Welcome'},
+    zh: {skip:'跳转到正文', welcome:'你好，追星者', openingOne:'Colin 的', openingTwo:'神秘', openingThree:'天地', openingCaption:'工程、猫咪，还有旅途中拍下的照片', scroll:'向下滚动，开始探索', profile:'个人主页', personalProfile:'个人简介', about:'关于我', education:'教育背景', experience:'工作经历', projects:'项目作品', contact:'联系我', motto:'学习 · 实践 · 记录', portfolio:'经历与作品', personalWebsite:'个人网站', hello:'你好，欢迎。', greeting:'我是', explore:'了解我的经历', getInTouch:'与我联系', thisSpace:'关于这个空间', spaceNote:'在这里，记录我的学习、工作与探索。', backToTop:'回到顶部', artCredit:'画作：梵高《星月夜》（1889），公共领域作品。', windowTitle:'经历与作品', viewProject:'查看项目 ↗', viewDetails:'查看详情 ›', pageTitle:'个人主页', description:'教育背景、工作经历与项目作品。', navigation:'页面导航', skills:'技能与兴趣', readMore:'向下阅读', opening:'欢迎'}
   };
   const node = (tag, text, className) => {
     const el = document.createElement(tag);
@@ -51,7 +51,7 @@
       img.alt = p.aboutPhotoAlt || p.name || '';
       aboutPhoto.hidden = false;
     } else aboutPhoto.hidden = true;
-    ['education', 'experience'].forEach(key => {
+    ['education'].forEach(key => {
       const container = document.querySelector('#' + key + '-list');
       container.replaceChildren();
       (p[key] || []).forEach(item => {
@@ -77,6 +77,29 @@
       });
       document.querySelector('#' + key).hidden = !container.children.length;
     });
+    // Experience: a short card per entry here; the full write-up lives on experience/ (#exp-1, #exp-2 …).
+    const experience = document.querySelector('#experience-list');
+    experience.replaceChildren(...(p.experience || []).map((item, i) => {
+      const href = 'experience/#exp-' + (i + 1);
+      const article = node('article', null, 'timeline-item xp-card');
+      const text = node('div', null, 'xp-card-text');
+      text.append(node('p', item.period, 'period'), node('h3', item.title), node('p', item.subtitle, 'subtitle'));
+      const summary = item.summary || String(item.description || '').split('\n')
+        .map(line => line.replace(/^\s*(?:[•●▪]|[-*]\s)\s*/, '').trim()).find(Boolean);
+      if (summary) text.append(node('p', summary, 'description'));
+      const more = link(t.viewDetails, href); more.className = 'more';
+      text.append(more);
+      article.append(text);
+      const photo = (item.photos || []).find(ph => ph && ph.src);
+      if (photo) {
+        article.classList.add('has-thumb');
+        const thumb = node('a', null, 'xp-thumb'); thumb.href = href; thumb.tabIndex = -1; thumb.setAttribute('aria-hidden', 'true');
+        const img = node('img'); img.src = photo.src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        thumb.append(img); article.append(thumb);
+      }
+      return article;
+    }));
+    document.querySelector('#experience').hidden = !experience.children.length;
     const projects = document.querySelector('#project-list');
     projects.replaceChildren();
     (p.projects || []).forEach((item, i) => {

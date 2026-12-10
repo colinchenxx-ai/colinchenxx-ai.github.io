@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Colin’s internships and lab work, in detail.">
+  <meta name="theme-color" content="#0f1d4a">
+  <title>Experience · Colin</title>
+  <link rel="preload" href="../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=23">
+  <!-- every entry on this page comes from content.js (experience: [ … ]) -->
+  <script src="../content.js?v=9" defer></script>
+  <script src="experience.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="nav solid" id="nav">
+    <a class="brand" href="../"><i aria-hidden="true"></i><span data-content="name">Colin</span></a>
+    <nav class="links" aria-label="Site navigation">
+      <a href="../#about" data-i18n="about">About Me</a>
+      <a href="../#education" data-i18n="education">Education</a>
+      <a href="./" aria-current="page" data-i18n="experience">Experience</a>
+      <a href="../#projects" data-i18n="projects">Projects</a>
+      <a href="../#contact" data-i18n="contact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / 语言">
+      <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中</button><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    </div>
+  </header>
+
+  <!-- hero: the painting itself -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">INTERNSHIPS &amp; LAB WORK</p>
+      <h1 id="page-title" data-i18n="title">Experience</h1>
+      <p class="lede" data-i18n="lede">Internships and lab work, in more detail</p>
+      <a class="down" href="#main" aria-label="Scroll to content">↓</a>
+    </div>
+  </section>
+
+  <main id="main" tabindex="-1">
+    <div class="sheet">
+      <div id="xp-list" class="xp-list"></div>
+      <p id="xp-empty" class="xp-empty" data-i18n="empty" hidden>Nothing here yet</p>
+      <footer>
+        <span>© <span id="year"></span> <span data-content="name"></span></span>
+        <span class="art-credit" data-i18n="artCredit">Painting: Van Gogh, The Starry Night (1889). Public domain.</span>
+        <a href="../"><span data-i18n="backHome">Back to homepage</span> ↑</a>
+      </footer>
+    </div>
+  </main>
+  <noscript><p class="noscript">Please enable JavaScript to view this page. / 请启用 JavaScript 查看本页内容。</p></noscript>
+</body>
+</html>
