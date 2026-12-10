@@ -17,7 +17,8 @@ window.PROFILE = {
   aboutPhoto: "images/about-colin.jpg",
   en: {
     aboutPhotoAlt: "Colin taking a mirror selfie in a denim shirt",
-    name: "Colin",
+    name: "Colin Chen",
+    role: "Environmental Engineer",
     headline: "Environmental Engineering student at UBC, interested in lab analysis, data and maps.",
     about: "I'm an undergraduate in Environmental Engineering at the University of British Columbia (UBC), expected to graduate in 2029. I'm interested in how environmental quality is measured and communicated: from analysing samples in the lab to turning monitoring data into maps that people can read.\n\nIn the summer of 2026 I interned at the National Copper and Copper Product Quality Inspection and Testing Center in Jiangxi, China, running elemental analysis with ICP-AES and atomic absorption spectroscopy, determining copper content by electrogravimetry, and troubleshooting sample preparation. I also built an automated weekly GIS report on PM2.5 across Metro Vancouver. I'm currently studying fluid mechanics and material and energy balances.\n\nOutside of engineering, I enjoy singing, photography and travelling.",
     aboutFacts: [{label: "Vancouver", value: "Canada"}, {label: "Mandarin (native), English (fluent)"}],
@@ -36,6 +37,7 @@ window.PROFILE = {
   zh: {
     aboutPhotoAlt: "穿牛仔衬衫对镜自拍的陈昊哲",
     name: "陈昊哲",
+    role: "环境工程师",
     headline: "UBC 环境工程专业学生。",
     about: "加拿大不列颠哥伦比亚大学（UBC）环境工程本科在读，预计 2029 年毕业。我关注环境质量是如何被测量和呈现的：从实验室里的样品分析，到把监测数据做成人人都看得懂的地图。\n\n2026 年夏天，我在江西的国家铜及铜产品检验检测中心实习，使用 ICP-AES 和原子吸收光谱进行元素分析，用电解重量法测定铜含量，并参与解决样品前处理中的问题。课外，我做了一个每周自动更新的温哥华 PM2.5 GIS 报告。目前正在学习流体力学与物料和能量衡算。\n\n学习之外，我喜欢唱歌、摄影和旅行。",
     aboutFacts: [{label: "温哥华", value: "加拿大"}, {label: "中文（母语），英文（流利）"}],

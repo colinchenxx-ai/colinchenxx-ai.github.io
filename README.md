@@ -24,6 +24,8 @@
 |---|---|---|
 | 名字、一句话介绍、关于我、技能、教育、经历、项目、联系说明 | `content.js` | `en: { … }` 是英文版，`zh: { … }` 是中文版，两边要分别改 |
 | 开场大标题（你的名字） | `content.js` | 就是 `name`，英文版和中文版分别显示 |
+| 名字下面那行身份（Environmental Engineer / 环境工程师） | `content.js` | `role`，写成 `""` 就不显示 |
+| PM2.5 页面左上角和页脚的名字 | `pm25report/template.html` 和 `pm25/index.html` | 搜索 `Colin Chen`，两个文件都要改 |
 | 开场名字上方的小标题 | `site.js` | 第 6 行（英文）和第 7 行（中文）里的 `welcome` |
 | 按钮、栏目名、导航等界面文字 | `site.js` | 同上两行里的其他项，比如 `viewDetails`、`about`、`backToTop` |
 | 经历页的内容（每段经历的全部文字、标签、照片） | `content.js` | 和主页共用 `experience: [ … ]`，改一处两个页面一起更新 |
