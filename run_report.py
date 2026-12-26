@@ -61,7 +61,7 @@ def main() -> int:
     if report.anomalies.empty and report.exceedances.empty:
         lines.append("No significant changes or objective exceedances.")
     for _, s in report.anomalies.iterrows():
-        lines.append(f"- **{s['station']}**: {s['status']} {s['change_pct']:+.0%} "
+        lines.append(f"- **{s['station']}**: {s['status']} {s['change']:+.2f} µg/m³ "
                      f"({s['prev_mean']:.1f} → {s['this_mean']:.1f} µg/m³)")
     for _, s in report.exceedances.iterrows():
         lines.append(f"- **{s['station']}**: {s['days_over_objective']} day(s) > "

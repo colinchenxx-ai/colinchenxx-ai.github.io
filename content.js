@@ -31,7 +31,7 @@ window.PROFILE = {
       photos: [
         {src: "images/lab-instrument.jpg", ratio: 1.3333, caption: "The testing lab: an atomic absorption spectrometer and sample flasks"}
       ]}],
-    projects: [{title: "Vancouver PM2.5 Weekly Report", category: "GIS · AUTOMATION / 2026", description: "An automated pipeline that fetches hourly PM2.5 from every Metro Vancouver monitoring station each week, flags week-over-week changes of 20% or more, and publishes a GIS map report as a PDF.", url: "https://colinchenxx-ai.github.io/pm25/"}],
+    projects: [{title: "Vancouver PM2.5 Weekly Report", category: "GIS · AUTOMATION / 2026", description: "An automated pipeline that fetches hourly PM2.5 from every Metro Vancouver monitoring station each week, flags unusual week-over-week absolute changes using seasonal pilot P95 thresholds, and publishes a GIS map report as a PDF.", url: "https://colinchenxx-ai.github.io/pm25/"}],
     contactNote: "Feel free to reach out on GitHub."
   },
   zh: {
@@ -50,7 +50,7 @@ window.PROFILE = {
       photos: [
         {src: "images/lab-instrument.jpg", ratio: 1.3333, caption: "检测实验室：原子吸收光谱仪和样品容量瓶"}
       ]}],
-    projects: [{title: "温哥华 PM2.5 周报", category: "GIS · 自动化 / 2026", description: "每周自动抓取 Metro Vancouver 全部监测站的逐小时 PM2.5 数据，标出环比变化 20% 以上的站点，并生成 GIS 地图 PDF 报告发布到网站。", url: "https://colinchenxx-ai.github.io/pm25/"}],
+    projects: [{title: "温哥华 PM2.5 周报", category: "GIS · 自动化 / 2026", description: "每周自动抓取 Metro Vancouver 全部监测站的逐小时 PM2.5 数据，依据季节性 P95 试行阈值标出周均值异常变化的站点，并生成 GIS 地图 PDF 报告发布到网站。", url: "https://colinchenxx-ai.github.io/pm25/"}],
     contactNote: "欢迎通过 GitHub 与我交流。"
   }
 };

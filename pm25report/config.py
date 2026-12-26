@@ -14,8 +14,20 @@ STATIONS_URL = (
 REGION_CATEGORY = "METRO VANCOUVER"  # value of CATEGORY in the stations file
 
 # --- Anomaly rules ---
-REL_CHANGE_THRESHOLD = 0.20  # week-over-week change in the weekly mean (20%)
-ABS_CHANGE_THRESHOLD = 2.0   # ...and at least this many µg/m³, to ignore noise at low levels
+# Ordinary-conditions P95 of |adjacent weekly mean changes| at North Vancouver
+# Mahon Park (NAPS 100132), 2020–2023; BC TFEE pairs excluded.
+# Rounded to two decimals for operational use. A regional screening pilot,
+# not a station-specific calibration for every station or a sensor-fault test.
+SEASONAL_CHANGE_THRESHOLDS = {"winter": 2.81, "spring": 2.89, "summer": 3.95, "autumn": 5.71}
+THRESHOLD_METHOD = "mahon-park-seasonal-p95-v1"
+
+def threshold_season(month: int) -> str:
+    return ("winter", "spring", "summer", "autumn")[(month % 12) // 3]
+
+def change_threshold(month: int) -> float:
+    return SEASONAL_CHANGE_THRESHOLDS[threshold_season(month)]
+
+
 MIN_COMPLETENESS = 0.75      # need >= 75% valid hours in BOTH weeks to judge a station
 DAILY_OBJECTIVE = 25.0       # BC 24-hour PM2.5 objective, µg/m³
 MIN_HOURS_PER_DAY = 18       # a daily mean needs >= 18 valid hours

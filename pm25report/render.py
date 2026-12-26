@@ -182,17 +182,17 @@ def draw_map(r: WeeklyReport, basemap: bool = True) -> plt.Figure:
     leg1 = lax.legend(handles=conc, title="7-day mean PM2.5", loc="upper left",
                       frameon=False, fontsize=10.5, title_fontsize=11.5)
     lax.add_artist(leg1)
-    pct = int(config.REL_CHANGE_THRESHOLD * 100)
+    cutoff = config.change_threshold(r.end.month)
     stat = [
         Line2D([], [], marker="^", ls="", mfc="#ddd", mec="#b2182b", mew=2, ms=11,
-               label=f"Increase ≥{pct}% and ≥{config.ABS_CHANGE_THRESHOLD:g} µg/m³"),
+               label=f"Increase >{cutoff:.2f} µg/m³"),
         Line2D([], [], marker="v", ls="", mfc="#ddd", mec="#2166ac", mew=2, ms=11,
-               label=f"Decrease ≥{pct}% and ≥{config.ABS_CHANGE_THRESHOLD:g} µg/m³"),
+               label=f"Decrease >{cutoff:.2f} µg/m³"),
         Line2D([], [], marker="o", ls="", mfc="#ddd", mec="#333", ms=9, label="Normal"),
         Line2D([], [], marker="o", ls="", mfc="white", mec="#888", ms=9,
                label="Insufficient data (<75% hours)"),
     ]
-    lax.legend(handles=stat, title="Week-over-week status", loc="upper left",
+    lax.legend(handles=stat, title=f"Pilot change flags ({config.threshold_season(r.end.month)})", loc="upper left",
                bbox_to_anchor=(0, 0.62), frameon=False, fontsize=10, title_fontsize=11.5)
 
     n_up = (st["status"] == "Increase").sum(); n_dn = (st["status"] == "Decrease").sum()
@@ -211,6 +211,8 @@ def draw_map(r: WeeklyReport, basemap: bool = True) -> plt.Figure:
     fig.text(0.03, 0.035, SOURCE_NOTE, fontsize=8, color="#555")
     fig.text(0.03, 0.018, "Labels show % change in the 7-day mean vs. the previous 7 days. "
              f"BC 24-h objective: {config.DAILY_OBJECTIVE:g} µg/m³.", fontsize=8, color="#555")
+    fig.text(0.51, 0.018, "Pilot P95: Mahon Park NAPS 2020–23 + BC TFEE. Not a sensor-fault test.",
+             fontsize=7.5, color="#555")
     return fig
 
 

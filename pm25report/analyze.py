@@ -49,6 +49,21 @@ class WeeklyReport:
         return self.stations[self.stations["days_over_objective"] > 0]
 
 
+def classify_changes(st: pd.DataFrame, end: pd.Timestamp) -> np.ndarray:
+    """Flag changes beyond the seasonal Mahon Park pilot threshold.
+
+    Percent changes remain descriptive, never a gating criterion.
+    """
+    need = config.MIN_COMPLETENESS * HOURS_PER_WEEK
+    complete = (st["this_hours"] >= need) & (st["prev_hours"] >= need) & st["change"].notna()
+    cutoff = config.change_threshold(end.month)
+    return np.select(
+        [~complete, st["change"] > cutoff, st["change"] < -cutoff],
+        ["Insufficient data", "Increase", "Decrease"],
+        default="Normal",
+    )
+
+
 def weekly_report(hourly: pd.DataFrame, end: pd.Timestamp | None = None) -> WeeklyReport:
     end = end or hourly["time"].max()
     this_start = end - WEEK          # window: (this_start, end]
@@ -76,15 +91,7 @@ def weekly_report(hourly: pd.DataFrame, end: pd.Timestamp | None = None) -> Week
             .groupby("ems_id").size())
     st["days_over_objective"] = over.reindex(st.index).fillna(0).astype(int)
 
-    need = config.MIN_COMPLETENESS * HOURS_PER_WEEK
-    complete = (st["this_hours"] >= need) & (st["prev_hours"] >= need)
-    big = (st["change_pct"].abs() >= config.REL_CHANGE_THRESHOLD) & (
-        st["change"].abs() >= config.ABS_CHANGE_THRESHOLD)
-    st["status"] = np.select(
-        [~complete, big & (st["change"] > 0), big & (st["change"] < 0)],
-        ["Insufficient data", "Increase", "Decrease"],
-        default="Normal",
-    )
+    st["status"] = classify_changes(st, end)
     st = st.reset_index().sort_values("station").reset_index(drop=True)
     return WeeklyReport(end, this_start, prev_start, st, daily)
 

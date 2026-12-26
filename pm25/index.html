@@ -68,6 +68,10 @@ d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';})();</script>
        letter-spacing:-.02em; margin:0 0 18px; text-shadow:0 2px 24px rgba(0,0,0,.45); }
   :root:lang(zh) h1 { letter-spacing:0; font-weight:700; }
   .lede { max-width:640px; margin:0 auto; font-size:18px; color:rgba(240,242,250,.92); text-shadow:0 1px 10px rgba(0,0,0,.5); }
+  .threshold-source { max-width:640px; margin:18px auto 0; padding:12px 16px; border:1px solid rgba(255,255,255,.35);
+    border-radius:14px; background:rgba(8,14,40,.62); color:#f0f2fa; font-size:14px; line-height:1.55; text-shadow:0 1px 8px #000; }
+  .threshold-source a { text-decoration:underline; text-underline-offset:3px; color:#fff; }
+  .threshold-source strong { color:#fff; }
   .meta { margin:18px 0 0; font-size:13px; letter-spacing:.12em; color:rgba(230,234,248,.85); }
   .meta b { color:#fff; font-weight:600; }
   .down { margin:30px auto 0; width:48px; height:48px; border-radius:50%; display:grid; place-items:center;
@@ -169,6 +173,12 @@ d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';})();</script>
     <h1><span class="en">Vancouver PM2.5<br>Weekly Report</span><span class="zh">温哥华 PM2.5 周报</span></h1>
     <p class="lede"><span class="en">Hourly PM2.5 from every Metro Vancouver and Lower Fraser Valley monitoring station,
     summarised each week and mapped. Stations whose 7-day mean shifts sharply from the week before are flagged.</span><span class="zh">汇总 Metro Vancouver 和菲沙河谷下游所有监测站的逐小时 PM2.5 数据，每周生成一份地图报告，并标出 7 天均值较上周变化明显的站点。</span></p>
+    <div class="threshold-source">
+      <span class="en"><strong>Seasonal change threshold (P95 pilot, µg/m³):</strong> spring 2.89 · summer 3.95 · autumn 5.71 · winter 2.81. This week: <strong>2.81</strong>.<br>
+      Derived from North Vancouver Mahon Park, <a href="https://data-donnees.az.ec.gc.ca/data/air/monitor/national-air-pollution-surveillance-naps-program/">ECCC NAPS hourly data (2020–2023)</a>, excluding <a href="https://open.canada.ca/data/en/dataset/77eeadf4-0c19-48bf-a47a-fa9eef01f409">BC-identified exceptional-event pairs</a>; tested on 2024 data. A provisional network-wide screening benchmark, not a sensor-fault or health standard. <a href="#method">Method and limitations</a>.</span>
+      <span class="zh"><strong>季节性异常阈值（P95 试行，µg/m³）：</strong>春 2.89 · 夏 3.95 · 秋 5.71 · 冬 2.81。本周：<strong>2.81</strong>。<br>
+      基于北温 Mahon Park 站 <a href="https://data-donnees.az.ec.gc.ca/data/air/monitor/national-air-pollution-surveillance-naps-program/">加拿大 NAPS 2020–2023 年小时数据</a>，排除 <a href="https://open.canada.ca/data/en/dataset/77eeadf4-0c19-48bf-a47a-fa9eef01f409">BC 官方标记异常事件影响的周组合</a>，以 2024 年数据进行独立测试。暂作全网筛查基准，不代表仪器故障或健康标准。<a href="#method">方法与局限</a>。</span>
+    </div>
     <p class="meta"><b><span class="en">DEC 14, 2026 – DEC 21, 2026</span><span class="zh">2026 年 12 月 14 日 – 2026 年 12 月 21 日</span></b> &nbsp;·&nbsp; <span class="en">UPDATED EVERY MONDAY</span><span class="zh">每周一更新</span></p>
     <a class="down" href="#overview" aria-label="Scroll to this week">↓</a>
   </div>
@@ -194,21 +204,24 @@ d.setAttribute('data-lang',l);d.lang=l==='zh'?'zh-CN':'en';})();</script>
       <a href="latest.png" target="_blank" rel="noopener"><img src="latest.png" alt="Map of 7-day mean PM2.5 at each monitoring station, with week-over-week change"></a>
       <figcaption><span class="en">Click the map to open it full size.</span><span class="zh">点击地图可查看大图。</span></figcaption>
     </figure></div>
-    <div class="actions"><a class="pill" href="pm25-report-2026-12-21.pdf"><span class="en">Download full PDF report</span><span class="zh">下载完整 PDF 报告</span> ›</a></div>
+    <div class="actions"><a class="pill" href="latest.pdf"><span class="en">Download full PDF report</span><span class="zh">下载完整 PDF 报告</span> ›</a></div>
   </div>
 
   <div class="block" id="archive">
     <div class="sec-head"><h2><span class="en">Past reports</span><span class="zh">往期报告</span></h2>
-      <p class="sub"><span class="en">Every weekly report is kept here.</span><span class="zh">每一期周报都保存在这里。</span></p></div>
+      <p class="sub"><span class="en">Original reports are preserved; those issued before Dec 26, 2026 use the previous flagging rule.</span><span class="zh">保留原始周报；2026 年 12 月 26 日前发布的报告使用旧异常规则。</span></p></div>
     <ul class="archive"><li><a class="card" href="pm25-report-2026-12-21.pdf">2026-12-21<span>PDF ›</span></a></li><li><a class="card" href="pm25-report-2026-12-15.pdf">2026-12-15<span>PDF ›</span></a></li><li><a class="card" href="pm25-report-2026-12-07.pdf">2026-12-07<span>PDF ›</span></a></li><li><a class="card" href="pm25-report-2026-11-30.pdf">2026-11-30<span>PDF ›</span></a></li><li><a class="card" href="pm25-report-2026-11-29.pdf">2026-11-29<span>PDF ›</span></a></li></ul>
   </div>
 
   <div class="block" id="method">
     <div class="sec-head"><h2><span class="en">About the data</span><span class="zh">数据说明</span></h2></div>
     <div class="card notes">
-      <p class="en"><b>Anomaly rule.</b> The 7-day mean changes by at least 20% and at least 2 µg/m³
-      from the previous 7 days, with ≥75% valid hours in both weeks.</p>
-      <p class="zh"><b>异常规则。</b>7 天均值与前 7 天相比，变化至少 20%，且至少 2 µg/m³；两周的有效小时数都需达到 75% 以上。</p>
+      <p class="en"><b>Change screening rule.</b> Flag when the absolute difference between adjacent 7-day means exceeds the seasonal cutoff, with ≥75% valid hours in each week. Season follows the report end month (DJF/MAM/JJA/SON). Percent changes are displayed for context only. BC's 24-hour objective is assessed separately.</p>
+      <p class="zh"><b>变化筛查规则。</b>相邻两周的 7 天均值差的绝对值超过季节阈值时标记，两周有效小时数均须达到 75%。按报告结束月份分季（冬 12–2 月，春 3–5 月，夏 6–8 月，秋 9–11 月）。百分比变化仅供参考，BC 省 24 小时目标值另行判断。</p>
+      <p class="en"><b>Calibration.</b> Linear empirical 95th percentile of absolute weekly changes at Mahon Park (NAPS 100132), using Monday 15:00 fixed-PST week ends, ≥126/168 valid hours in each week, no gap bridging. 191 of 204 qualifying 2020–2023 pairs remained after excluding 13 pairs intersecting BC's Transboundary Flows and Exceptional Events (TFEE) dates. Seasonal sample sizes: winter 48, spring 51, summer 49, autumn 43. The 2024 holdout flagged 2 of 45 eligible pairs with the seasonal rule.</p>
+      <p class="zh"><b>阈值校准。</b>Mahon Park 站（NAPS 100132）周变化绝对值的经验第 95 百分位数（线性插值）。以每周一 15:00 固定 PST 为周结束时间，两周皆需 126/168 有效小时，不跨缺失周。2020–2023 年共 204 个有效周组合，排除与 BC 跨境污染及异常事件（TFEE）日期重叠的 13 个，保留 191 个。冬 48、春 51、夏 49、秋 43；2024 年独立测试的 45 个有效周组合中标记 2 个。</p>
+      <p class="en"><b>Limitations.</b> The live report retains rolling 7-day windows ending at the newest available hour; matching the calibration clock and calibrating each station independently are next steps. TFEE dates are not a complete smoke inventory. A flag identifies unusual change for review, not invalid data or a health exceedance. <a href="https://catalogue.data.gov.bc.ca/dataset/77eeadf4-0c19-48bf-a47a-fa9eef01f409/resource/974322f3-4cf7-4ab6-86b7-3424fcef2815/download/tfee_list.xlsx">BC TFEE dates (XLSX)</a>.</p>
+      <p class="zh"><b>局限。</b>实时报告仍使用最新可用小时为结束时间的滚动 7 天窗口；后续应统一校准时点并逐站校准。TFEE 清单不涵盖全部烟霾事件。异常标记仅表示需要关注的变化，不表示数据无效或健康标准超标。<a href="https://catalogue.data.gov.bc.ca/dataset/77eeadf4-0c19-48bf-a47a-fa9eef01f409/resource/974322f3-4cf7-4ab6-86b7-3424fcef2815/download/tfee_list.xlsx">BC TFEE 日期表（XLSX）</a>。</p>
       <p class="en"><b>Data.</b> BC Ministry of Environment &amp; Climate Change Strategy / Metro Vancouver,
       unverified real-time hourly data. Basemap: Esri, HERE, Garmin, © OpenStreetMap contributors.
       Background: Van Gogh, The Starry Night (1889), public domain.</p>

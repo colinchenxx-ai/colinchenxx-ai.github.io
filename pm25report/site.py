@@ -33,7 +33,7 @@ def write_site(r: WeeklyReport, out_dir: Path, pdf_name: str) -> None:
     for _, s in r.anomalies.iterrows():
         cls, arrow = ("up", "▲") if s["status"] == "Increase" else ("dn", "▼")
         items.append(f'<li class="{cls}"><span class="name">{html.escape(s["station"])}</span>'
-                     f'<span class="chg">{arrow} {s["change_pct"]:+.0%}</span>'
+                     f'<span class="chg">{arrow} {s["change"]:+.2f} µg/m³</span>'
                      f'<span class="vals">{s["prev_mean"]:.1f} → {s["this_mean"]:.1f} µg/m³</span></li>')
     for _, s in r.exceedances.iterrows():
         items.append(f'<li class="up"><span class="name">{html.escape(s["station"])}</span>'
@@ -57,14 +57,19 @@ def write_site(r: WeeklyReport, out_dir: Path, pdf_name: str) -> None:
         "period": period, "period_zh": period_zh,
         "net": f"{st['this_mean'].mean():.1f}", "prev": f"{st['prev_mean'].mean():.1f}",
         "n_anom": str(len(r.anomalies)), "n_exc": str(int(st["days_over_objective"].sum())),
-        "obj": f"{config.DAILY_OBJECTIVE:g}", "alerts": alerts, "pdf": pdf_name, "archive": archive,
-        "pct": f"{config.REL_CHANGE_THRESHOLD:.0%}", "absd": f"{config.ABS_CHANGE_THRESHOLD:g}",
+        "obj": f"{config.DAILY_OBJECTIVE:g}", "alerts": alerts, "pdf": "latest.pdf", "archive": archive,
         "comp": f"{config.MIN_COMPLETENESS:.0%}",
+        "active_cutoff": f"{config.change_threshold(r.end.month):.2f}",
+        **{season: f"{value:.2f}" for season, value in config.SEASONAL_CHANGE_THRESHOLDS.items()},
     })
     (out_dir / "index.html").write_text(page, encoding="utf-8")
 
     summary = {
         "period_end": str(r.end), "period_start": str(r.this_start),
+        "change_rule": config.THRESHOLD_METHOD,
+        "threshold_season": config.threshold_season(r.end.month),
+        "change_threshold_ug_m3": config.change_threshold(r.end.month),
+        "seasonal_thresholds_ug_m3": config.SEASONAL_CHANGE_THRESHOLDS,
         "network_mean": round(float(st["this_mean"].mean()), 2),
         "previous_network_mean": round(float(st["prev_mean"].mean()), 2),
         "stations": json.loads(st.drop(columns=["lat", "lon"]).to_json(orient="records")),
